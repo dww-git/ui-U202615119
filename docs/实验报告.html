@@ -116,7 +116,7 @@
   </tbody>
 </table>
 
-<h2 class="rp__h pagebreak">五、关键技术实现</h2>
+<h2 class="rp__h">五、关键技术实现</h2>
 
 <h3 class="rp__h3">5.1 相对路径与目录组织</h3>
 <p>站点内全部引用（样式、脚本、图片、视频、页面互链）均为相对路径，例如 <span class="mono">assets/css/style.css</span>、<span class="mono">../assets/img/mondstadt.webp</span>。因此把整站目录放到任意子目录、任意服务器下都能直接打开，不会出现资源 404；这也让 GitHub Pages 的「以仓库根目录为站点根、以 index.html 为默认页」的发布方式无需任何额外配置。</p>
@@ -144,7 +144,7 @@
 
 <div class="rp__quote">“七段旅途，七个国家，七段被反复讲述的故事。这是它们的简史。”</div>
 
-<h2 class="rp__h pagebreak">六、测试与验证</h2>
+<h2 class="rp__h">六、测试与验证</h2>
 <p>为避免「看上去没问题」的主观判断，测试环节全部脚本化：在同源 iframe 中加载真实页面，用程序化 <span class="mono">element.click()</span> 触发交互（自动化浏览器的合成点击不派发 DOM 事件，故不采用），并把每条断言的结果写回页面再导出比对。</p>
 <table>
   <thead><tr><th style="width:30%">检查项</th><th style="width:18%">范围</th><th>结果</th></tr></thead>
