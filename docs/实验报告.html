@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>网页制作实验报告 · 提瓦特纪事</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  html, body { background: #fff; }
+  body { font-size: 10.5pt; line-height: 1.75; color: #1c1c1c; }
+  .rp { padding: 0; }
+  .rp__cover { border-top: 2px solid #1c1c1c; border-bottom: 1px solid rgba(28,28,28,.1); padding: 28px 0 20px; margin-bottom: 28px; }
+  .rp__title { font-family: var(--font-serif); font-size: 30pt; line-height: 1.2; letter-spacing: -.01em; margin: 10px 0 6px; }
+  .rp__sub { font-size: 10.5pt; color: #6b7280; margin-bottom: 24px; }
+  .rp__meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 28px; border-top: 1px solid rgba(28,28,28,.1); }
+  .rp__meta div { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(28,28,28,.1); font-size: 9.5pt; }
+  .rp__meta dt, .rp__meta b { font-weight: 500; font-size: 8.5pt; letter-spacing: .12em; text-transform: uppercase; color: #6b7280; }
+  h2.rp__h { font-family: var(--font-serif); font-size: 16pt; font-weight: 400; margin: 30px 0 10px; padding-top: 14px; border-top: 1px solid rgba(28,28,28,.1); page-break-after: avoid; }
+  h3.rp__h3 { font-family: var(--font-serif); font-size: 12.5pt; font-weight: 400; margin: 18px 0 6px; page-break-after: avoid; }
+  .rp p { margin: 0 0 9px; text-align: justify; color: rgba(28,28,28,.85); }
+  .rp ul { margin: 0 0 10px; padding: 0; list-style: none; }
+  .rp li { position: relative; padding-left: 16px; margin-bottom: 4px; color: rgba(28,28,28,.85); }
+  .rp li::before { content: "—"; position: absolute; left: 0; color: #6b7280; }
+  .rp code, .rp .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 9pt; background: rgba(28,28,28,.05); padding: 0 4px; }
+  .rp table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 9pt; page-break-inside: avoid; }
+  .rp th, .rp td { border-top: 1px solid rgba(28,28,28,.1); padding: 5px 8px; text-align: left; vertical-align: top; }
+  .rp th { font-weight: 500; font-size: 8.5pt; letter-spacing: .12em; text-transform: uppercase; color: #6b7280; border-top: 1px solid #1c1c1c; }
+  .rp tbody tr:last-child td { border-bottom: 1px solid rgba(28,28,28,.1); }
+  .rp figure { margin: 10px 0 18px; page-break-inside: avoid; }
+  .rp figure img { width: 100%; border: 1px solid rgba(28,28,28,.1); }
+  .rp figcaption { margin-top: 5px; font-size: 8.5pt; letter-spacing: .1em; text-transform: uppercase; color: #6b7280; }
+  .rp__figrow { display: flex; gap: 14px; page-break-inside: avoid; }
+  .rp__figrow figure { flex: 1; }
+  .rp__toc { border-top: 1px solid #1c1c1c; border-bottom: 1px solid rgba(28,28,28,.1); padding: 12px 0; margin-bottom: 22px; }
+  .rp__toc ol { margin: 0; padding-left: 20px; list-style: decimal; }
+  .rp__toc li { margin-bottom: 2px; padding-left: 0; }
+  .rp__toc li::before { content: none; }
+  .rp__quote { margin: 12px 0; padding: 8px 16px; border-left: 2px solid #1c1c1c; font-family: var(--font-serif); font-style: italic; font-size: 11pt; line-height: 1.5; }
+  .rp__note { margin: 10px 0 16px; padding: 10px 14px; border: 1px solid rgba(28,28,28,.1); font-size: 9pt; color: rgba(28,28,28,.75); }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body class="rp">
+<div class="rp__cover">
+  <p class="label">华中科技大学 · 计算机基础 · 网页制作实验报告</p>
+  <h1 class="rp__title">提瓦特纪事：多页面静态网站的设计与实现</h1>
+  <p class="rp__sub">以「编辑杂志风」为视觉语言、以原神七国为内容线索的多页面静态站点</p>
+  <dl class="rp__meta">
+    <div><dt>姓名</dt><dd>丁文武</dd></div>
+    <div><dt>学号</dt><dd>U202615119</dd></div>
+    <div><dt>班级</dt><dd>（请填写班级）</dd></div>
+    <div><dt>指导教师</dt><dd>（请填写指导教师）</dd></div>
+    <div><dt>学院</dt><dd>计算机科学与技术学院</dd></div>
+    <div><dt>完成日期</dt><dd>2026 年 11 月</dd></div>
+  </dl>
+</div>
+
+<div class="rp__toc">
+  <p class="label">目录</p>
+  <ol>
+    <li>实验目的与任务要求</li>
+    <li>实验环境与开发工具</li>
+    <li>需求分析与站点规划</li>
+    <li>视觉与版式设计</li>
+    <li>关键技术实现</li>
+    <li>测试与验证</li>
+    <li>版本管理与发布</li>
+    <li>总结与不足</li>
+  </ol>
+</div>
+
+<h2 class="rp__h">一、实验目的与任务要求</h2>
+<p>本次实验要求独立完成一个多页面静态网页作品，并完整经历「需求分析 → 页面设计 → 编码实现 → 版本管理 → 线上发布 → 测试验收 → 材料提交」的全流程。课程对作品的硬性要求包括：网页数量不少于 5 个；必须以 <span class="mono">index.html</span> 作为主页；站点内部一律使用相对路径；使用 Git 进行版本管理并发布到 GitHub Pages；最后提交整站压缩包与符合模板的实验报告。</p>
+<p>基于上述要求，本作品确定的主题是游戏《原神》世界观下的「七国漫游指南」：以一个带开场动画的杂志式主页作为总入口，其后依次是蒙德、璃月、稻妻、须弥、枫丹、纳塔、挪德卡莱七个地区页面，每个地区页包含该地区主线的剧情简述与一份地区档案。全站共 9 个网页，满足并超出「不少于 5 个」的数量要求。</p>
+
+<h2 class="rp__h">二、实验环境与开发工具</h2>
+<ul>
+  <li>代码编辑：Visual Studio Code（UTF-8 保存，换行符统一为 LF）</li>
+  <li>页面生成：Python 3.14（依据单一内容数据源批量渲染页面，避免各页文案与结构不一致）</li>
+  <li>图像处理：Pillow（PIL）负责素材压缩与格式转换，同时提供 WebP 与 JPEG 两种格式以适配不同浏览器</li>
+  <li>浏览器测试：Microsoft Edge（无头模式批量截图 + 同源 iframe 自动自检），人工在浏览器面板复核关键页面</li>
+  <li>版本管理：Git 2.56；线上发布：GitHub Pages</li>
+  <li>报告排版：XeLaTeX（课程提供的 <span class="mono">Experimental_Report.cls</span> 模板），本机无 LaTeX 环境时以 HTML 打印为 PDF 保证版式一致</li>
+</ul>
+
+<h2 class="rp__h">三、需求分析与站点规划</h2>
+<p>站点规划遵循「一个入口 + 若干同构内容页 + 一个报告页」的结构。所有页面共用同一套页头、导航与页脚，保证视觉一致；内容页之间通过「上一站 / 下一站」首尾相连，形成一条连续的阅读动线。</p>
+<table>
+  <thead><tr><th style="width:26%">文件</th><th style="width:16%">类型</th><th>内容与作用</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">index.html</td><td>主页</td><td>开场动画结束后呈现双子画面，菜单以杂志目录形式排布于画面上方；本屏即为主页</td></tr>
+    <tr><td class="mono">mondstadt.html</td><td>地区页</td><td>蒙德：风魔龙与风神同源的真相，序章「捕风的异乡人」</td></tr>
+    <tr><td class="mono">liyue.html</td><td>地区页</td><td>璃月：契约之城与「神明退场之后」的秩序实验，序章「辞行久远之躯」</td></tr>
+    <tr><td class="mono">inazuma.html</td><td>地区页</td><td>稻妻：锁国令与雷电影五百年的告别，序章「白狐之野」</td></tr>
+    <tr><td class="mono">sumeru.html</td><td>地区页</td><td>须弥：被供奉的知识与被囚禁的学者，第三章「虚空的乱章」</td></tr>
+    <tr><td class="mono">fontaine.html</td><td>地区页</td><td>枫丹：五百年不落幕的独角戏与那条鲐鱼预言，第四章「罪与罚的加冕」</td></tr>
+    <tr><td class="mono">natlan.html</td><td>地区页</td><td>纳塔：葬火之战、夜之国与玛薇卡押在五百年后的一场战争</td></tr>
+    <tr><td class="mono">nodkrai.html</td><td>地区页</td><td>挪德卡莱：三个月亮、月髓与狂猎的伪装，第六章「空月之歌」</td></tr>
+    <tr><td class="mono">report.html</td><td>报告页</td><td>实验报告的网页版，与导出的 PDF 内容一致</td></tr>
+  </tbody>
+</table>
+<p>目录结构如下，全部资源位于站点根目录下，页面之间以相对路径互链：</p>
+<p class="mono">ui-U202615119/ ├─ index.html ├─ mondstadt.html … ├─ nodkrai.html ├─ report.html ├─ assets/ │ ├─ css/style.css │ ├─ js/main.js │ ├─ img/*.jpg｜*.webp │ └─ video/opening.mp4 └─ docs/（实验报告 tex / html / pdf 与页面截图）</p>
+
+<h2 class="rp__h">四、视觉与版式设计</h2>
+<p>全站采用「编辑杂志风」：暖米纸画布配衬线大标题，层次完全依靠字号级差、留白与 1px 发丝线建立，不使用圆角、阴影与渐变，颜色退到只剩一个墨黑与一层暖米底，唯一暖色仅用于引文标记与选中态。</p>
+<table>
+  <thead><tr><th style="width:22%">项目</th><th>取值与说明</th></tr></thead>
+  <tbody>
+    <tr><td>颜色</td><td>纸 <span class="mono">#f9f8f6</span>、墨 <span class="mono">#1c1c1c</span>、石墨 <span class="mono">#6b7280</span>、陈玫 <span class="mono">#816d70</span>（仅用于引文标记与选中态）</td></tr>
+    <tr><td>字体</td><td>标题、引文与数字用衬线体（Georgia / Songti SC / 宋体族）；正文、按钮与标签用无衬线体（Inter / 系统 UI 字体族），两者始终成对出现</td></tr>
+    <tr><td>字级</td><td>display 72px、heading-lg 48px、heading 36px、subheading 28px、正文 16/14px、栏目标签 12px 全大写且字距 0.2em</td></tr>
+    <tr><td>版式</td><td>页宽上限 1200px，主视觉 45/55 左右分栏，正文单栏或双栏、栏间距 48px，读宽控制在 34em 以内</td></tr>
+    <tr><td>间距</td><td>以 8px 为基准单位，区块间距 96px（窄屏 64px），容器内边距桌面 48px、移动 24px</td></tr>
+    <tr><td>组件</td><td>反色直角按钮、下划线文本链接（从右向左 scale-x 展开，500ms）、发丝线卡片、栏目标签、左侧竖线引文</td></tr>
+  </tbody>
+</table>
+
+<h2 class="rp__h pagebreak">五、关键技术实现</h2>
+
+<h3 class="rp__h3">5.1 相对路径与目录组织</h3>
+<p>站点内全部引用（样式、脚本、图片、视频、页面互链）均为相对路径，例如 <span class="mono">assets/css/style.css</span>、<span class="mono">../assets/img/mondstadt.webp</span>。因此把整站目录放到任意子目录、任意服务器下都能直接打开，不会出现资源 404；这也让 GitHub Pages 的「以仓库根目录为站点根、以 index.html 为默认页」的发布方式无需任何额外配置。</p>
+
+<h3 class="rp__h3">5.2 主页的开场动画</h3>
+<p>主页用一个 <span class="mono">&lt;video&gt;</span> 承载约 10 秒的开场动画（白色柱廊推进至发光大门后收于白屏），并置 <span class="mono">autoplay muted playsinline</span> 以满足移动端自动播放的限制。视频播放结束后由 <span class="mono">ended</span> 事件触发封面揭示：视频层淡出，刊头、目录菜单与双子画面依次淡入位移 14px。除自动播放外，页面还提供「跳过开场」按钮、点击视频区域跳过、Esc / 空格键跳过三条手动路径，并设置了 14 秒兜底定时器，确保在后台标签页等媒体播放被浏览器冻结的环境下依然能进入主页；使用 <span class="mono">prefers-reduced-motion: reduce</span> 的用户会直接看到静态封面。同一会话内再次访问时通过 <span class="mono">sessionStorage</span> 跳过重复播放，链接后加 <span class="mono">?nointro</span> 参数亦可直接进入。</p>
+
+<h3 class="rp__h3">5.3 页面生成脚本与内容数据源</h3>
+<p>七个地区页的结构完全一致，若逐页手写极易出现层级与文案风格的漂移。因此把文案抽离为一份数据源 <span class="mono">site_data.py</span>（地区名称、英文名、序号、导语、剧情段落、关键词、地区档案条目、图片来源与说明），再由 <span class="mono">gen_pages.py</span> 渲染出全部 HTML 页面。修改文案只需改动数据源一处，生成脚本会同步更新九个页面；同时也保证了「上一站 / 下一站」导航、页头导航高亮与目录顺序永远一致。</p>
+
+<h3 class="rp__h3">5.4 响应式与窄屏适配</h3>
+<p>布局使用 CSS Grid 搭建：主页为「刊头 / 目录 / 满幅图 / 页脚」四行网格，地区页为 45/55 两栏主视觉加单栏正文。断点设在 1080px、900px、720px 与 420px：900px 以下双栏正文合并为单栏、页头导航换行，720px 以下目录改为单列、字号收敛；窄屏下所有页面均无横向滚动（已由自动检查逐页验证）。</p>
+
+<h3 class="rp__h3">5.5 可访问性</h3>
+<ul>
+  <li>提供「跳到正文 / 跳到目录」的跳转链接，键盘用户可直接越过导航。</li>
+  <li>标题层级完整（一级标题 → 二级标题 → 正文），每页有唯一的 <span class="mono">h1</span>。</li>
+  <li>当前页在页头导航中以 <span class="mono">aria-current="page"</span> 标注；关键词按钮使用 <span class="mono">aria-pressed</span> 表达选中态。</li>
+  <li>所有可交互元素保留清晰的键盘焦点轮廓（2px 实线 + 2px 偏移）。</li>
+  <li>图片均有描述性 <span class="mono">alt</span> 文本；尊重 <span class="mono">prefers-reduced-motion</span> 与打印样式。</li>
+</ul>
+
+<h3 class="rp__h3">5.6 交互设计</h3>
+<p>地区页的「关键词」一组按钮是唯一的交互控件：点击某个关键词，页面会为其对应的剧情段落加高亮标记（段末出现陈玫色圆点），同时其余关键词自动取消选中，再次点击同一关键词则还原。交互仅使用下划线展开与颜色反转两种手法，动效时长控制在 500ms 左右，与整站的杂志调性一致；陈玫色作为唯一暖色点缀，面积远低于一屏 2% 的上限。</p>
+
+<div class="rp__quote">“七段旅途，七个国家，七段被反复讲述的故事。这是它们的简史。”</div>
+
+<h2 class="rp__h pagebreak">六、测试与验证</h2>
+<p>为避免「看上去没问题」的主观判断，测试环节全部脚本化：在同源 iframe 中加载真实页面，用程序化 <span class="mono">element.click()</span> 触发交互（自动化浏览器的合成点击不派发 DOM 事件，故不采用），并把每条断言的结果写回页面再导出比对。</p>
+<table>
+  <thead><tr><th style="width:30%">检查项</th><th style="width:18%">范围</th><th>结果</th></tr></thead>
+  <tbody>
+    <tr><td>无横向溢出</td><td>9 页 × 1440px / 375px</td><td>全部通过，scrollWidth 等于 clientWidth</td></tr>
+    <tr><td>图片加载</td><td>9 页</td><td>全部通过，naturalWidth 均大于 0</td></tr>
+    <tr><td>链接规范性</td><td>9 页</td><td>全部通过，无外链、无绝对路径、均为相对 .html</td></tr>
+    <tr><td>样式表生效</td><td>9 页</td><td>全部通过，计算背景色为 rgb(249,248,246)</td></tr>
+    <tr><td>开场动画切换</td><td>主页</td><td>通过：初始未揭示 → 跳过按钮点击后封面揭示、视频层隐藏</td></tr>
+    <tr><td>目录顺序</td><td>主页</td><td>通过：蒙德 &gt; 璃月 &gt; 稻妻 &gt; 须弥 &gt; 枫丹 &gt; 纳塔 &gt; 挪德卡莱</td></tr>
+    <tr><td>关键词交互</td><td>地区页</td><td>通过：aria-pressed 切换、段落高亮同步、互斥选中、可再次点击还原</td></tr>
+    <tr><td>上下页导航</td><td>地区页</td><td>通过：首尾相连、指向不同地区</td></tr>
+    <tr><td>断言总计</td><td>桌面 81 项 / 窄屏 36 项</td><td>117 项全部通过</td></tr>
+  </tbody>
+</table>
+
+<h3 class="rp__h3">6.1 主页与地区页版式</h3>
+<div class="rp__figrow">
+  <figure>
+    <img src="images/index.jpg" alt="主页：上方为杂志目录菜单，下方为双子画面">
+    <figcaption>图 1 · 主页（目录菜单位于双子画面上方）</figcaption>
+  </figure>
+  <figure>
+    <img src="images/mondstadt.jpg" alt="蒙德地区页">
+    <figcaption>图 2 · 蒙德地区页</figcaption>
+  </figure>
+</div>
+<div class="rp__figrow">
+  <figure>
+    <img src="images/liyue.jpg" alt="璃月地区页">
+    <figcaption>图 3 · 璃月地区页</figcaption>
+  </figure>
+  <figure>
+    <img src="images/inazuma.jpg" alt="稻妻地区页">
+    <figcaption>图 4 · 稻妻地区页</figcaption>
+  </figure>
+</div>
+<div class="rp__figrow">
+  <figure>
+    <img src="images/sumeru.jpg" alt="须弥地区页">
+    <figcaption>图 5 · 须弥地区页</figcaption>
+  </figure>
+  <figure>
+    <img src="images/fontaine.jpg" alt="枫丹地区页">
+    <figcaption>图 6 · 枫丹地区页</figcaption>
+  </figure>
+</div>
+<div class="rp__figrow">
+  <figure>
+    <img src="images/natlan.jpg" alt="纳塔地区页">
+    <figcaption>图 7 · 纳塔地区页</figcaption>
+  </figure>
+  <figure>
+    <img src="images/nodkrai.jpg" alt="挪德卡莱地区页">
+    <figcaption>图 8 · 挪德卡莱地区页</figcaption>
+  </figure>
+</div>
+
+<h3 class="rp__h3">6.2 实验报告页</h3>
+<figure>
+  <img src="images/report.jpg" alt="实验报告网页版">
+  <figcaption>图 9 · 实验报告网页版（report.html）</figcaption>
+</figure>
+
+<h2 class="rp__h">七、版本管理与发布</h2>
+<p>站点使用 Git 管理，按「初始化 → 素材 → 设计系统 → 页面 → 脚本 → 报告」的顺序分阶段提交，使每一次提交对应一个可回溯的成果阶段：</p>
+<table>
+  <thead><tr><th style="width:16%">阶段</th><th style="width:34%">提交说明</th><th>包含内容</th></tr></thead>
+  <tbody>
+    <tr><td>chore</td><td>初始化网页作业项目结构</td><td>目录骨架、.gitignore、.gitattributes</td></tr>
+    <tr><td>feat</td><td>加入图像与开场视频素材</td><td>七张地区 KV、双子画面、开场视频（压缩后的 jpg/webp）</td></tr>
+    <tr><td>feat</td><td>建立编辑杂志风设计系统</td><td>assets/css/style.css、assets/js/main.js</td></tr>
+    <tr><td>feat</td><td>完成主页与七个地区页面</td><td>index.html 与七个地区页、report.html</td></tr>
+    <tr><td>docs</td><td>补充实验报告与页面截图</td><td>docs/ 下的 tex、html、pdf 与九张截图</td></tr>
+  </tbody>
+</table>
+<p>发布方式为 GitHub Pages：新建仓库并推送本目录后，在仓库 Settings → Pages 中把 Source 选为「Deploy from a branch」、分支选 main、根目录选 /（root），即可得到形如 <span class="mono">https://&lt;用户名&gt;.github.io/ui-U202615119/</span> 的访问地址；由于站点使用相对路径且以 index.html 为默认页，线上与本地完全一致。提交材料为整站 zip 压缩包（由 <span class="mono">git archive</span> 生成，天然不含 <span class="mono">.git</span> 目录）与本报告 PDF。</p>
+<div class="rp__note">提交前需补充的信息：班级、指导教师姓名；以及用于推送的 GitHub 账号（本地仓库的提交者邮箱应改为与 GitHub 账号一致的地址，否则贡献记录不会关联到本人）。</div>
+
+<h2 class="rp__h">八、总结与不足</h2>
+<p>本次实验完整走通了静态网站从设计到交付的全流程。通过把文案抽离为统一数据源、再用脚本批量生成页面，我第一次体会到「内容与结构分离」对多页面站点的维护价值；通过脚本化断言，我也认识到网页的「好看」必须与「可测量」同时成立——本次正是靠自动检查才发现并修正了图片百分比高度撑破网格行、窄屏文字溢出等肉眼容易忽略的问题。</p>
+<p>不足之处有三：其一，站点以展示为主，尚未提供检索与筛选功能；其二，页面素材取自游戏原画，若公开部署需自行确认版权与署名要求；其三，开场视频体积约 10.8MB，在低端移动设备上首次加载仍有优化空间，后续可考虑转码为更小体积的 H.264 码率或裁剪为短片段。</p>
+
+<h2 class="rp__h">附录 A　源文件说明</h2>
+<ul>
+  <li><span class="mono">index.html</span>、七个地区页、<span class="mono">report.html</span>：由生成脚本输出，可直接阅读与手工微调。</li>
+  <li><span class="mono">assets/css/style.css</span>：全站设计系统，含设计令牌、排版工具类、组件与响应式规则。</li>
+  <li><span class="mono">assets/js/main.js</span>：开场动画揭示、关键词高亮、返回顶部三处交互。</li>
+  <li><span class="mono">assets/img/</span>、<span class="mono">assets/video/</span>：经压缩的图像与开场视频。</li>
+  <li><span class="mono">docs/实验报告.tex</span>：符合课程模板的 LaTeX 源文件，用 XeLaTeX 编译即可得到与 PDF 一致的报告；同目录的 <span class="mono">latex-template/</span> 为课程提供的模板文件与校徽、中文字体。</li>
+  <li><span class="mono">docs/实验报告.html</span> 与 <span class="mono">docs/实验报告.pdf</span>：网页版报告与成品 PDF。</li>
+  <li><span class="mono">docs/images/</span>：报告中的九张页面截图。</li>
+</ul>
+
+<h2 class="rp__h">附录 B　参考资料</h2>
+<ul>
+  <li>课程实验指导：《计算机基础》网页制作实验（考试要求、常见问题、实验六网页制作）。</li>
+  <li>课程提供的实验报告模板：<span class="mono">Experimental_Report.cls</span>。</li>
+  <li>《原神》官方剧情文本与社区剧情资料：蒙德、璃月、稻妻、须弥、枫丹、纳塔与挪德卡莱各章主线。</li>
+  <li>MDN Web Docs：HTML5 视频元素、CSS Grid 与自定义属性、ARIA 属性、prefers-reduced-motion。</li>
+</ul>
+</body>
+</html>
