@@ -1069,6 +1069,108 @@ button {
 }
 
 /* ==========================================================================
+   动态表现：滚动进场 / 阅读进度 / 顶部导航状态 / 主视觉微视差
+   全部为纯前端实现，不引入任何依赖，也不改变静态站点的交付形态。
+   ========================================================================== */
+
+/* 页面载入淡入 */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.page--region main,
+.page--report main {
+  animation: page-enter 600ms ease both;
+}
+
+/* 滚动进场：只有脚本就绪后（.reveal-ready）才隐藏，避免脚本失效时内容不可见 */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms ease, transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* 阅读进度条 */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* 顶部导航随滚动收紧 */
+.topbar.is-scrolled {
+  border-bottom-color: var(--color-ink);
+}
+
+/* 主视觉微视差：图像轻微上移，制造纸面纵深 */
+.hero__figure {
+  overflow: hidden;
+}
+
+.hero__figure img {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.06);
+  will-change: transform;
+}
+
+/* 返回顶部 */
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 300ms ease, transform 300ms ease, visibility 300ms,
+    background-color 200ms ease, color 200ms ease;
+  z-index: 25;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.to-top:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* ==========================================================================
    响应式
    ========================================================================== */
 @media (max-width: 1180px) {
@@ -1221,6 +1323,16 @@ button {
     animation-iteration-count: 1 !important;
   }
 
+  /* 降级动效时不做隐藏与位移 */
+  .reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero__figure img {
+    transform: none !important;
+  }
+
   .stage__video {
     display: none;
   }
@@ -1234,8 +1346,18 @@ button {
 @media print {
   .stage__video,
   .stage__skip,
-  .topbar {
+  .topbar,
+  .progress {
     display: none !important;
+  }
+
+  .reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero__figure img {
+    transform: none !important;
   }
 
   .cover > *,

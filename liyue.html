@@ -13,6 +13,7 @@
 </head>
 <body class="page page--region">
 <a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <header class="topbar">
   <div class="shell topbar__inner">
     <a class="topbar__brand" href="index.html">
@@ -29,14 +30,14 @@
 <main id="main">
   <article>
     <section class="hero shell">
-      <div class="hero__text">
+      <div class="hero__text" data-reveal>
         <p class="label">第 02 站 · 契约之都 · 群玉的繁华</p>
         <h1 class="t-display hero__title">璃月</h1>
         <p class="hero__en">LIYUE</p>
         <p class="lede hero__lede">以契约与商路立国的大陆。这一卷真正想问的是：当神明退场，人要怎样自己活下去。</p>
         <p class="hero__cta"><a class="btn" href="#story">阅读剧情简述</a></p>
       </div>
-      <figure class="hero__figure">
+      <figure class="hero__figure" data-reveal>
         <picture><source srcset="assets/img/liyue.webp" type="image/webp"><img src="assets/img/liyue.jpg" alt="璃月岩元素角色群像，钟离立于金色背景前，身后盘踞着金色的岩龙" decoding="async"></picture>
         <figcaption>图 · 璃月「玉扉绕尘歌」</figcaption>
       </figure>
@@ -44,17 +45,17 @@
 
     <section class="story shell" id="story">
       <p class="label">剧情简述</p>
-      <h2 class="t-heading-lg story__title">退场的帝君，与没有神的城</h2>
-      <div class="prose">
+      <h2 class="t-heading-lg story__title" data-reveal>退场的帝君，与没有神的城</h2>
+      <div class="prose" data-reveal>
           <p>旅行者抵达璃月时，岩王帝君正在宣布退休。一场针对玉皇座的阴谋同时展开：愚人众的「公子」与「女士」打算趁璃月失去神明庇护的窗口期，夺走群玉阁的兵权与神之心。</p>
           <p>璃月给出的答案是不依赖神。千岩军撤离城防，百姓各安其业，商人与摊贩自发维持市井秩序——第七席与群玉阁把这份从容交给了「人治」。帝君则以「钟离」之身站在港口，看着这一切发生。</p>
           <p>阴谋败露后，女士重整璃月之战的战旗，帝君终于放下伪装：金光与岩元素自天星落下，璃月最古老的力量为这份契约收尾。此后璃月确认了一件事——神可以退场，城市却不会停摆。</p>
       </div>
-      <blockquote class="pullquote story__quote">
+      <blockquote class="pullquote story__quote" data-reveal>
         <span class="pullquote__mark">&ldquo;</span>契约是璃月写给神明的信，而神明最后的回信，是离开。<span class="pullquote__mark">&rdquo;</span>
         <cite class="pullquote__cite">提瓦特纪事 · 编者按</cite>
       </blockquote>
-      <div class="keywords" role="group" aria-label="关键词">
+      <div class="keywords" role="group" aria-label="关键词" data-reveal>
         <p class="label">关键词</p>
         <div class="keywords__list">
         <button class="keyword" type="button" data-para="0" aria-pressed="false">岩王帝君退休</button>
@@ -67,7 +68,7 @@
 
     <section class="dossier shell">
       <p class="label">地区档案</p>
-      <dl class="dossier__list">
+      <dl class="dossier__list" data-reveal>
           <div class="dossier__row"><dt>元素</dt><dd>岩</dd></div>
           <div class="dossier__row"><dt>执政</dt><dd>岩王帝君（钟离，已宣布退休）</dd></div>
           <div class="dossier__row"><dt>势力</dt><dd>璃月七星、千岩军、港商会</dd></div>
@@ -76,7 +77,7 @@
       </dl>
     </section>
 
-    <nav class="pager shell" aria-label="上下页">
+    <nav class="pager shell" aria-label="上下页" data-reveal>
       <a class="pager__item pager__item--prev" href="mondstadt.html"><span class="pager__dir">上一站</span><span class="pager__name">蒙德</span></a>
       <a class="pager__item pager__item--next" href="inazuma.html"><span class="pager__dir">下一站</span><span class="pager__name">稻妻</span></a>
     </nav>
@@ -98,6 +99,7 @@
     </div>
   </div>
 </footer>
+<button class="to-top" id="to-top" type="button" aria-label="返回页面顶部">↑</button>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

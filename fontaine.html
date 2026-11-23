@@ -13,6 +13,7 @@
 </head>
 <body class="page page--region">
 <a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <header class="topbar">
   <div class="shell topbar__inner">
     <a class="topbar__brand" href="index.html">
@@ -29,14 +30,14 @@
 <main id="main">
   <article>
     <section class="hero shell">
-      <div class="hero__text">
+      <div class="hero__text" data-reveal>
         <p class="label">第 05 站 · 司法之国 · 水与戏剧之国</p>
         <h1 class="t-display hero__title">枫丹</h1>
         <p class="hero__en">FONTAINE</p>
         <p class="lede hero__lede">一场悬在城市之上的审判。枫丹的谜题是：谁在扮演神，谁又在扮演普通人。</p>
         <p class="hero__cta"><a class="btn" href="#story">阅读剧情简述</a></p>
       </div>
-      <figure class="hero__figure">
+      <figure class="hero__figure" data-reveal>
         <picture><source srcset="assets/img/fontaine.webp" type="image/webp"><img src="assets/img/fontaine.jpg" alt="枫丹群像主视觉：芙宁娜、那维娅、林尼、塞索涅、琳妮特、菲谢尔与露景奈同处一堂" decoding="async"></picture>
         <figcaption>图 · 枫丹 · 审判与戏剧</figcaption>
       </figure>
@@ -44,17 +45,17 @@
 
     <section class="story shell" id="story">
       <p class="label">剧情简述</p>
-      <h2 class="t-heading-lg story__title">五百年不落幕的独角戏</h2>
-      <div class="prose">
+      <h2 class="t-heading-lg story__title" data-reveal>五百年不落幕的独角戏</h2>
+      <div class="prose" data-reveal>
           <p>枫丹廷的规矩像一出永不落幕的戏：审判、决斗、演出与彩票构成了日常，而这一切都压在那条著名的预言上——「当水位涨至第三层，所有人将化为鲐鱼」。</p>
           <p>写下预言的不是疯子，而是水龙王之女芙宁娜。她以「神」的身份活了五百年，只为让整座城相信预言必然应验，好让真正的解法——她自己的牺牲——显得不可避免。</p>
           <p>旅行者走遍枫丹、拼合被层层藏起的预言碎片，终于在审判之上揭开真相：真正的敌人是深渊，而芙宁娜的扮演只是一场五百年不落幕的独角戏。真相说破，预言失去力量，枫丹人第一次为自己、而不是为剧本喝彩。</p>
       </div>
-      <blockquote class="pullquote story__quote">
+      <blockquote class="pullquote story__quote" data-reveal>
         <span class="pullquote__mark">&ldquo;</span>剧本里最动人的角色，往往是那个必须一直演下去的人。<span class="pullquote__mark">&rdquo;</span>
         <cite class="pullquote__cite">提瓦特纪事 · 编者按</cite>
       </blockquote>
-      <div class="keywords" role="group" aria-label="关键词">
+      <div class="keywords" role="group" aria-label="关键词" data-reveal>
         <p class="label">关键词</p>
         <div class="keywords__list">
         <button class="keyword" type="button" data-para="0" aria-pressed="false">鲐鱼预言</button>
@@ -67,7 +68,7 @@
 
     <section class="dossier shell">
       <p class="label">地区档案</p>
-      <dl class="dossier__list">
+      <dl class="dossier__list" data-reveal>
           <div class="dossier__row"><dt>元素</dt><dd>水</dd></div>
           <div class="dossier__row"><dt>执政</dt><dd>水神（芙宁娜）</dd></div>
           <div class="dossier__row"><dt>势力</dt><dd>沫芒宫、审判官</dd></div>
@@ -76,7 +77,7 @@
       </dl>
     </section>
 
-    <nav class="pager shell" aria-label="上下页">
+    <nav class="pager shell" aria-label="上下页" data-reveal>
       <a class="pager__item pager__item--prev" href="sumeru.html"><span class="pager__dir">上一站</span><span class="pager__name">须弥</span></a>
       <a class="pager__item pager__item--next" href="natlan.html"><span class="pager__dir">下一站</span><span class="pager__name">纳塔</span></a>
     </nav>
@@ -98,6 +99,7 @@
     </div>
   </div>
 </footer>
+<button class="to-top" id="to-top" type="button" aria-label="返回页面顶部">↑</button>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

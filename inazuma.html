@@ -13,6 +13,7 @@
 </head>
 <body class="page page--region">
 <a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <header class="topbar">
   <div class="shell topbar__inner">
     <a class="topbar__brand" href="index.html">
@@ -29,14 +30,14 @@
 <main id="main">
   <article>
     <section class="hero shell">
-      <div class="hero__text">
+      <div class="hero__text" data-reveal>
         <p class="label">第 03 站 · 雷之国度 · 永恒的梦想乡</p>
         <h1 class="t-display hero__title">稻妻</h1>
         <p class="hero__en">INAZUMA</p>
         <p class="lede hero__lede">一座把自己关在门后的岛国。锁国令的背面不是排外，而是一位神明最笨拙也最温柔的告别。</p>
         <p class="hero__cta"><a class="btn" href="#story">阅读剧情简述</a></p>
       </div>
-      <figure class="hero__figure">
+      <figure class="hero__figure" data-reveal>
         <picture><source srcset="assets/img/inazuma.webp" type="image/webp"><img src="assets/img/inazuma.jpg" alt="稻妻主视觉：雷电将军与八重神子立于雷光与花瓣之间，旅人空与派蒙在侧" decoding="async"></picture>
         <figcaption>图 · 稻妻 · 雷与花</figcaption>
       </figure>
@@ -44,17 +45,17 @@
 
     <section class="story shell" id="story">
       <p class="label">剧情简述</p>
-      <h2 class="t-heading-lg story__title">把时间停住的将军</h2>
-      <div class="prose">
+      <h2 class="t-heading-lg story__title" data-reveal>把时间停住的将军</h2>
+      <div class="prose" data-reveal>
           <p>旅行者抵达稻妻时，岛屿正被「锁国令」封闭，外部之人不得入境。珊瑚宫的反抗军想打破这道禁令，而旅行者也因为「仙灵」的身份被卷入雷电影与将军的对峙。</p>
           <p>一心净土之中，旅者见到了影所追求的「永恒」：它并非僵化的时间本身，而是害怕再一次失去稻妻的一切，所以干脆让时间停在她认为最安全的那一刻。</p>
           <p>九条家的政变揭开了「神之心」计划的一角——将军要用自己的方式完成五百年的告别。真相大白时，稻妻人重新选择了自己的未来：锁国解除，将军的「永恒」落幕，鸣神岛迎来新的时代。</p>
       </div>
-      <blockquote class="pullquote story__quote">
+      <blockquote class="pullquote story__quote" data-reveal>
         <span class="pullquote__mark">&ldquo;</span>一位神明用了五百年，把「永恒」两个字写成了一场无人退出的告别。<span class="pullquote__mark">&rdquo;</span>
         <cite class="pullquote__cite">提瓦特纪事 · 编者按</cite>
       </blockquote>
-      <div class="keywords" role="group" aria-label="关键词">
+      <div class="keywords" role="group" aria-label="关键词" data-reveal>
         <p class="label">关键词</p>
         <div class="keywords__list">
         <button class="keyword" type="button" data-para="0" aria-pressed="false">锁国令</button>
@@ -67,7 +68,7 @@
 
     <section class="dossier shell">
       <p class="label">地区档案</p>
-      <dl class="dossier__list">
+      <dl class="dossier__list" data-reveal>
           <div class="dossier__row"><dt>元素</dt><dd>雷</dd></div>
           <div class="dossier__row"><dt>执政</dt><dd>雷电将军（影）</dd></div>
           <div class="dossier__row"><dt>势力</dt><dd>鸣神社、勘定奉、珊瑚宫、终末番</dd></div>
@@ -76,7 +77,7 @@
       </dl>
     </section>
 
-    <nav class="pager shell" aria-label="上下页">
+    <nav class="pager shell" aria-label="上下页" data-reveal>
       <a class="pager__item pager__item--prev" href="liyue.html"><span class="pager__dir">上一站</span><span class="pager__name">璃月</span></a>
       <a class="pager__item pager__item--next" href="sumeru.html"><span class="pager__dir">下一站</span><span class="pager__name">须弥</span></a>
     </nav>
@@ -98,6 +99,7 @@
     </div>
   </div>
 </footer>
+<button class="to-top" id="to-top" type="button" aria-label="返回页面顶部">↑</button>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

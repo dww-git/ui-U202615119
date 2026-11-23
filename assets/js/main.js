@@ -1,7 +1,8 @@
 /* 提瓦特纪事 — 交互脚本
    1) 首页开场动画：播放结束后揭示封面，可跳过，prefers-reduced-motion 直接进入
    2) 地区页关键词：点击后高亮对应段落（aria-pressed 选中态，唯一暖色点缀）
-   3) 返回顶部
+   3) 动态表现：滚动进场、阅读进度条、顶部导航状态、主视觉微视差
+   4) 返回顶部
 */
 (function () {
   'use strict';
@@ -109,13 +110,121 @@
     });
   }
 
+  /* ---------------------------------------------------------- 动态表现 */
+
+  /* 滚动进场：区块进入视口时淡入上移。
+     用滚动扫描而非 IntersectionObserver：后者在「瞬间跳到页尾」时会漏掉
+     被跳过的中间区块，导致那些内容一直保持隐藏。 */
+  function initReveal() {
+    var all = document.querySelectorAll('[data-reveal]');
+    if (!all.length) return;
+
+    var targets = [];
+    var i;
+    for (i = 0; i < all.length; i++) targets.push(all[i]);
+
+    var vh = window.innerHeight;
+    var trigger = vh * 0.92;
+
+    function reveal(el) {
+      el.classList.add('is-revealed');
+    }
+
+    // 首屏内的区块先标记为已显现，避免加载瞬间闪烁
+    for (i = 0; i < targets.length; i++) {
+      if (targets[i].getBoundingClientRect().top < trigger) reveal(targets[i]);
+    }
+    document.documentElement.classList.add('reveal-ready');
+
+    if (reduced) {
+      for (i = 0; i < targets.length; i++) reveal(targets[i]);
+      return;
+    }
+
+    var ticking = false;
+    var sweep = function () {
+      var limit = window.innerHeight * 0.92;
+      for (var j = 0; j < targets.length; j++) {
+        var el = targets[j];
+        if (el.classList.contains('is-revealed')) continue;
+        if (el.getBoundingClientRect().top < limit) reveal(el);
+      }
+    };
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        sweep();
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+
+  /* 阅读进度条：顶栏下方一条随滚动展开的墨色细线 */
+  function initProgress() {
+    var bar = document.getElementById('progress');
+    if (!bar) return;
+    var update = function () {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* 顶部导航状态：滚动后加深刻线，提示已经离开页首 */
+  function initTopbarState() {
+    var topbar = document.querySelector('.topbar');
+    if (!topbar) return;
+    var update = function () {
+      topbar.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  /* 主视觉微视差：随滚动轻微位移，幅度控制在 10px 以内 */
+  function initParallax() {
+    var fig = document.querySelector('.hero__figure');
+    if (!fig || reduced) return;
+    var img = fig.querySelector('img');
+    if (!img) return;
+    var ticking = false;
+    var update = function () {
+      var r = fig.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var p = (window.innerHeight / 2 - (r.top + r.height / 2)) / window.innerHeight;
+      var y = Math.max(-10, Math.min(10, p * 20));
+      img.style.setProperty('--parallax-y', y.toFixed(1) + 'px');
+    };
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        update();
+        ticking = false;
+      });
+    }, { passive: true });
+    update();
+  }
+
   /* ---------------------------------------------------------- 返回顶部 */
   function initToTop() {
     var btn = document.getElementById('to-top');
     if (!btn) return;
+    var update = function () {
+      btn.classList.toggle('is-visible', window.scrollY > 420);
+    };
+    window.addEventListener('scroll', update, { passive: true });
     btn.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     });
+    update();
   }
 
   function ready(fn) {
@@ -129,6 +238,10 @@
   ready(function () {
     initOpening();
     initKeywords();
+    initReveal();
+    initProgress();
+    initTopbarState();
+    initParallax();
     initToTop();
   });
 })();

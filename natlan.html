@@ -13,6 +13,7 @@
 </head>
 <body class="page page--region">
 <a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <header class="topbar">
   <div class="shell topbar__inner">
     <a class="topbar__brand" href="index.html">
@@ -29,14 +30,14 @@
 <main id="main">
   <article>
     <section class="hero shell">
-      <div class="hero__text">
+      <div class="hero__text" data-reveal>
         <p class="label">第 06 站 · 火之国度 · 火与竞逐之盟地</p>
         <h1 class="t-display hero__title">纳塔</h1>
         <p class="hero__en">NATLAN</p>
         <p class="lede hero__lede">在夜之国与龙众之间，一个用胜负来书写勇气的民族。纳塔的历史，是一部用火山写成的战争史。</p>
         <p class="hero__cta"><a class="btn" href="#story">阅读剧情简述</a></p>
       </div>
-      <figure class="hero__figure">
+      <figure class="hero__figure" data-reveal>
         <picture><source srcset="assets/img/natlan.webp" type="image/webp"><img src="assets/img/natlan.jpg" alt="纳塔群像主视觉：火神玛薇卡居中，玛拉妮、卡齐娜、希诺宁、伊安珊、恰斯卡与欧洛伦环绕四周" decoding="async"></picture>
         <figcaption>图 · 纳塔 · 火与竞逐</figcaption>
       </figure>
@@ -44,18 +45,18 @@
 
     <section class="story shell" id="story">
       <p class="label">剧情简述</p>
-      <h2 class="t-heading-lg story__title">把五百年押在一场战争上</h2>
-      <div class="prose">
+      <h2 class="t-heading-lg story__title" data-reveal>把五百年押在一场战争上</h2>
+      <div class="prose" data-reveal>
           <p>上古的「葬火之战」中，星球始源之龙尼伯龙根携深渊之力降临提瓦特，与天理大战，击碎了纳塔的地脉。天神与魔神几近覆灭，只剩夜神率残部以破碎的地脉织成「夜神之国」——纳塔人只有留在其中才能得到庇护。</p>
           <p>战后，人类陷入部落混战与龙族奴役。初代火神希巴拉克联合六位英雄推翻龙统、夺回源火，并以神座的规则换来与深渊长期对抗的法则：火神由人类竞争决出，勇者以「古名」传承，牺牲之后可以从圣火中重新归来。</p>
           <p>五百年前，最强的火神玛薇卡预见到深渊将在五百年后卷土重来，于是「支援未来计划」启动：她将生命存入圣火沉睡五百年，把胜负留给未来。</p>
           <p>旅者抵达时玛薇卡已然复苏。深渊入侵，六位新一代英雄在归火圣夜的巡礼与战争中接连觉醒；玛薇卡为旅者写下专属古名，赐他「信念不灭即可重生」的力量。终局之战里，愚人众「队长」以不死之躯替她履行与死之执政的契约，永眠冰封王座，换来夜之神的永恒与地脉的修复——旅者与玛薇卡则深入被侵蚀的夜之国核心，斩杀了伪装成原初火龙王的深渊本体。</p>
       </div>
-      <blockquote class="pullquote story__quote">
+      <blockquote class="pullquote story__quote" data-reveal>
         <span class="pullquote__mark">&ldquo;</span>他们把五百年后的一场战争，交给今天的人去准备。<span class="pullquote__mark">&rdquo;</span>
         <cite class="pullquote__cite">提瓦特纪事 · 编者按</cite>
       </blockquote>
-      <div class="keywords" role="group" aria-label="关键词">
+      <div class="keywords" role="group" aria-label="关键词" data-reveal>
         <p class="label">关键词</p>
         <div class="keywords__list">
         <button class="keyword" type="button" data-para="0" aria-pressed="false">葬火之战</button>
@@ -69,7 +70,7 @@
 
     <section class="dossier shell">
       <p class="label">地区档案</p>
-      <dl class="dossier__list">
+      <dl class="dossier__list" data-reveal>
           <div class="dossier__row"><dt>元素</dt><dd>火</dd></div>
           <div class="dossier__row"><dt>执政</dt><dd>火神玛薇卡</dd></div>
           <div class="dossier__row"><dt>势力</dt><dd>六大部族、归火圣夜、愚人众</dd></div>
@@ -78,7 +79,7 @@
       </dl>
     </section>
 
-    <nav class="pager shell" aria-label="上下页">
+    <nav class="pager shell" aria-label="上下页" data-reveal>
       <a class="pager__item pager__item--prev" href="fontaine.html"><span class="pager__dir">上一站</span><span class="pager__name">枫丹</span></a>
       <a class="pager__item pager__item--next" href="nodkrai.html"><span class="pager__dir">下一站</span><span class="pager__name">挪德卡莱</span></a>
     </nav>
@@ -100,6 +101,7 @@
     </div>
   </div>
 </footer>
+<button class="to-top" id="to-top" type="button" aria-label="返回页面顶部">↑</button>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>
