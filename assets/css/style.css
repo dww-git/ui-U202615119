@@ -65,6 +65,10 @@
   --card-padding: 24px;
   --element-gap: 8px;
 
+  /* 封面照片条：原图 1920×1080，双子纵向占 y≈270–745（475px），
+     照片条高度须不小于宽度的 28.4%，双子才不会被上下边缘切断。 */
+  --cover-photo-min: 29vw;
+
   /* Radius — 全站 0 */
   --radius-cards: 0;
   --radius-buttons: 0;
@@ -403,7 +407,7 @@ button {
 }
 
 .band--slim {
-  padding: var(--spacing-24) 0;
+  padding: var(--spacing-16) 0;
 }
 
 .band--slim .band__inner {
@@ -468,7 +472,7 @@ button {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-rows: auto auto minmax(240px, 1fr) auto;
+  grid-template-rows: auto auto minmax(var(--cover-photo-min), 1fr) auto;
   min-height: 100vh;
   min-height: 100svh;
 }
@@ -498,7 +502,7 @@ button {
 
 /* 刊头 */
 .masthead {
-  padding: var(--spacing-32) 0 var(--spacing-24);
+  padding: var(--spacing-16) 0;
 }
 
 .masthead__top {
@@ -507,12 +511,21 @@ button {
   justify-content: space-between;
   gap: var(--spacing-24);
   border-bottom: 1px solid var(--ink-10);
-  padding-bottom: var(--spacing-16);
+  padding-bottom: var(--spacing-8);
+}
+
+/* 刊名与导语并排，把纵向空间让给封面照片 */
+.masthead__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--spacing-48);
+  margin-top: var(--spacing-16);
 }
 
 .masthead__brand {
   font-family: var(--font-serif);
-  font-size: var(--text-subheading);
+  font-size: 20px;
   line-height: 1;
   letter-spacing: 0.02em;
 }
@@ -525,17 +538,19 @@ button {
 }
 
 .masthead__title {
-  margin-top: var(--spacing-24);
+  margin-top: 0;
+  font-size: 64px;
 }
 
 .masthead__standfirst {
-  margin-top: 12px;
+  margin-top: 0;
+  max-width: 30em;
 }
 
 /* 目录（菜单） */
 .toc {
   border-top: 1px solid var(--color-ink);
-  padding: var(--spacing-24) 0;
+  padding: var(--spacing-16) 0;
 }
 
 .toc__head {
@@ -543,13 +558,14 @@ button {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--spacing-24);
-  margin-bottom: var(--spacing-16);
+  margin-bottom: var(--spacing-8);
 }
 
+/* 桌面端目录单行七列，一眼看完，不挤压封面 */
 .toc__list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 48px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0 var(--spacing-24);
 }
 
 .toc__item {
@@ -563,7 +579,7 @@ button {
 
 .toc__link {
   display: block;
-  padding: 12px 0 14px;
+  padding: var(--spacing-8) 0;
 }
 
 .toc__num {
@@ -601,7 +617,7 @@ button {
   position: relative;
   border-top: 1px solid var(--color-ink);
   overflow: hidden;
-  min-height: 240px;
+  min-height: var(--cover-photo-min);
 }
 
 /* 图片绝对定位填充，避免百分比高度在 auto 容器中回退为自然高度而撑破网格行 */
@@ -615,12 +631,13 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
+  /* 纵向焦点对准双子本体（原图 y≈270–745，中心 507/1080 ≈ 47%） */
+  object-position: 50% 46%;
   transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .stage.is-entered .cover__figure img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 
 .cover__caption {
@@ -1054,9 +1071,9 @@ button {
 /* ==========================================================================
    响应式
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .toc__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .topbar__list {
@@ -1098,6 +1115,16 @@ button {
     padding-top: var(--spacing-32);
   }
 
+  .masthead__row {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: var(--spacing-16);
+  }
+
+  .masthead__title {
+    font-size: 48px;
+  }
+
   .t-display {
     font-size: 48px;
   }
@@ -1128,12 +1155,19 @@ button {
     font-size: 22px;
   }
 
+  /* 窄屏收起英文名，避免每项换行 */
+  .toc__en {
+    display: none;
+  }
+
   .cover {
     grid-template-rows: auto auto auto auto;
   }
 
+  /* 窄屏改为固定高度的双子特写：整幅高度可见，双子完整 */
   .cover__figure {
-    min-height: 240px;
+    min-height: 320px;
+    height: min(60vh, 460px);
   }
 
   .masthead__top {
@@ -1162,8 +1196,14 @@ button {
 }
 
 @media (max-width: 420px) {
+  /* 超窄屏仍保留两列目录，让封面照片不必被菜单推到很下面 */
   .toc__list {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+
+  .toc__name {
+    font-size: 20px;
   }
 }
 

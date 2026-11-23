@@ -1,47 +1,36 @@
 %%==================================================================
-%%  实验报告（LaTeX 源文件）
-%%  基于课程提供的 Experimental_Report 模板填写
-%%  编译方式：使用 XeLaTeX 编译本文件
-%%    1) 把本文件与 Experimental_Report.cls、STZhongsong.ttf、
-%%       HUSTBlack.eps、HUSTGreen.eps 放在同一目录；
-%%    2) 把 docs/images/ 目录复制为 images/ 放在同一目录；
-%%    3) 执行 xelatex 实验报告.tex （连续编译两次以生成正确目录）
-%%  已导出的成品 PDF 见同目录下的 实验报告.pdf
+%%  《计算机基础》课程设计实验报告（LaTeX 源文件）
+%%  课程模板：Experimental_Report.cls（随本文件一并提供）
+%%
+%%  编译方法（Windows + TeX Live 2026）：
+%%    1) 把本文件与 latex-template/ 下的 Experimental_Report.cls、
+%%       HUSTBlack.eps、HUSTGreen.eps、STZhongsong.ttf 放在同一目录；
+%%    2) 把 images/ 目录放在同一目录（插图即取自该目录）；
+%%    3) 用 XeLaTeX 连续编译两次，以生成正确的目录与页码：
+%%         xelatex 实验报告.tex
+%%         xelatex 实验报告.tex
+%%    4) 成品 PDF 见同目录下的 实验报告.pdf
+%%
+%%  模板兼容说明：
+%%    · 类选项 winnewfont 为课程模板自带选项，指定简体中文 Windows 的中易与
+%%      微软雅黑字体；同时它也让模板中的 \HGP@fontset 展开为
+%%      ",fontset=windowsnew"，避免 ctex 的 heading 选项取到 "true{}"；
+%%    · 模板封面用到 \textcolor，但类文件未载入 xcolor，故在此补上。
 %%==================================================================
-\documentclass[supercite]{Experimental_Report}
+\documentclass[supercite,winnewfont]{Experimental_Report}
 
-\title{提瓦特纪事：多页面静态网站的设计与实现}
+\title{静态网站《提瓦特纪事》的设计与实现}
 \author{丁文武}
 \school{计算机科学与技术学院}
-\classnum{CS2110}
+\classnum{计算机2607班}
 \stunum{U202615119}
-\instructor{} % 请填写指导教师姓名
+\instructor{李榕}
 \date{2026年11月}
 
-\usepackage{algorithm, multirow}
-\usepackage{algpseudocode}
-\usepackage{amsmath}
-\usepackage{amsthm}
-\usepackage{framed}
-\usepackage{mathtools}
-\usepackage{subcaption}
-\usepackage{xltxtra} % 提供了对XeTeX的改进并加入了XeTeX的LOGO, 自动调用xunicode宏包
-\usepackage{bm}
-\usepackage{tikz}
-\usepackage{tikzscale}
-\usepackage{pgfplots}
-\usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
-\usepackage[hidelinks]{hyperref}
-
-\pgfplotsset{compat=1.16}
-
-\newtheorem{thm}{定理}[section]
-\newtheorem{lem}{引理}[section]
-\colorlet{shadecolor}{black!15}
-\theoremstyle{definition}
-\newtheorem{alg}{算法}[section]
+\usepackage{multirow}
+\usepackage{xcolor} % 模板封面使用 \textcolor，类文件未自带
 
 % 便于排版：等宽字体
 \newcommand{\code}[1]{\texttt{#1}}
@@ -59,41 +48,86 @@
 
 \pagenumbering{arabic}
 
-\section{实验目的与任务要求}
+\section{网页整体框架}
 
-本次实验要求独立完成一个多页面静态网页作品，并完整经历「需求分析 $\rightarrow$ 页面设计 $\rightarrow$
+\subsection{选题与任务要求}
+
+本次课程设计要求独立完成一个多页面静态网页作品，并完整经历「需求分析 $\rightarrow$ 页面设计 $\rightarrow$
 编码实现 $\rightarrow$ 版本管理 $\rightarrow$ 线上发布 $\rightarrow$ 测试验收 $\rightarrow$ 材料提交」的全流程。
-课程对作品的硬性要求包括：网页数量不少于 5 个；必须以 \code{index.html} 作为主页；站点内部一律使用相对路径；
-使用 Git 进行版本管理并发布到 GitHub Pages；最后提交整站压缩包与符合模板的实验报告。
+课程给出的硬性要求有五条：网页总数量不得少于 5 个；必须有一个以 \code{index.html} 命名的主页，
+主页内包含指向其余页面的链接；页面之间的链接必须使用相对路径；全部网页使用 Git 管理并发布到
+GitHub Pages；最后提交整站压缩包与符合模板的实验报告。
 
-基于上述要求，本作品确定的主题是游戏《原神》世界观下的「七国漫游指南」：以一个带开场动画的杂志式主页作为总入口，
-其后依次是蒙德、璃月、稻妻、须弥、枫丹、纳塔、挪德卡莱七个地区页面，每个地区页包含该地区主线的剧情简述与一份地区档案。
-全站共 9 个网页，满足并超出「不少于 5 个」的数量要求。
+基于上述要求，本作品确定的主题是游戏《原神》世界观下的「七国漫游指南」：以一本带开场动画的杂志作为总入口，
+其后依次是蒙德、璃月、稻妻、须弥、枫丹、纳塔、挪德卡莱七个地区页面，每个地区页包含该地区主线的剧情简述
+与一份地区档案，全站另设一个实验报告网页版作为补充材料。\textbf{全站共 9 个网页}，
+满足并超出「不少于 5 个」的数量要求。
 
-\section{实验环境与开发工具}
+\begin{table}[htbp]
+  \centering
+  \caption{课程要求与本作品的落实情况}
+  \label{tab:req}
+  \begin{tabular}{p{3.6cm}p{5.2cm}p{5.4cm}}
+    \toprule
+    \textbf{课程要求} & \textbf{落实方式} & \textbf{验收方式} \\
+    \midrule
+    网页数量不少于 5 个 & 1 个主页 + 7 个地区页 + 1 个报告页，共 9 个 & 自动检查逐页枚举页面数量 \\
+    必须有 \code{index.html} 主页 & 主页为 \code{index.html}，内含 7 个地区入口与报告页入口 & 断言目录含 7 个地区入口且顺序正确 \\
+    页面链接使用相对路径 & 样式、脚本、图片、视频与页面互链全部为相对路径 & 断言无外链、无绝对路径 \\
+    使用 Git 管理并发布 & 本地 Git 仓库分阶段提交，推送至 GitHub Pages & 提交记录见表~\ref{tab:git} \\
+    提交整站压缩包 & 由 \code{git archive} 生成 zip，天然不含 \code{.git} 目录 & 检查压缩包条目中 \code{.git} 数量为 0 \\
+    报告符合模板 & 本文件使用课程 \code{Experimental\_Report.cls} 模板 & 封面、目录、章节结构与模板一致 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-\begin{itemize}
-  \item 代码编辑：Visual Studio Code（UTF-8 保存，换行符统一为 LF）
-  \item 页面生成：Python 3.14（依据单一内容数据源批量渲染页面，避免各页文案与结构不一致）
-  \item 图像处理：Pillow（PIL）负责素材压缩与格式转换，同时提供 WebP 与 JPEG 两种格式以适配不同浏览器
-  \item 浏览器测试：Microsoft Edge（无头模式批量截图 $+$ 同源 iframe 自动自检），人工在浏览器面板复核关键页面
-  \item 版本管理：Git 2.56；线上发布：GitHub Pages
-  \item 报告排版：XeLaTeX（课程提供的 \code{Experimental\_Report.cls} 模板），本机无 LaTeX 环境时以 HTML 打印为 PDF 保证版式一致
-\end{itemize}
+\subsection{整体框架与页面构成}
 
-\section{需求分析与站点规划}
+站点框架如图~\ref{fig:sitemap} 所示：最上层是主页 \code{index.html}，它是全站唯一的入口，
+承载开场动画与杂志目录；中间层是七个同构的地区页，它们既是主页目录的落点，也通过「上一站 / 下一站」
+首尾相连形成一条连续的阅读动线；最下层是 \code{assets/} 静态资源目录，所有页面共享同一份样式表、
+脚本与素材。
 
-站点规划遵循「一个入口 $+$ 若干同构内容页 $+$ 一个报告页」的结构。所有页面共用同一套页头、导航与页脚，保证视觉一致；
-内容页之间通过「上一站 / 下一站」首尾相连，形成一条连续的阅读动线。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{images/1-1.pdf}
+  \caption{站点整体框架图}
+  \label{fig:sitemap}
+\end{figure}
 
-\begin{table}[htb]
+七个地区页虽然内容不同，但结构完全一致，这为批量生成提供了可能：页面骨架、页头导航、页脚与翻页组件
+都写在生成脚本里，差异只在数据。目录结构如下，全部资源位于站点根目录下，页面之间以相对路径互链：
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\begin{verbatim}
+ui-U202615119/
+├─ index.html          主页（开场动画 + 杂志目录）
+├─ mondstadt.html … nodkrai.html   七个地区页
+├─ report.html         实验报告网页版
+├─ assets/
+│  ├─ css/style.css    编辑杂志风设计系统
+│  ├─ js/main.js       开场揭示 / 关键词高亮 / 返回顶部
+│  ├─ img/*.jpg *.webp 七张 KV 与双子画面
+│  └─ video/opening.mp4  开场动画
+├─ docs/
+│  ├─ 实验报告.tex / .pdf / .html   实验报告
+│  ├─ latex-template/                课程模板与校徽、中文字体
+│  └─ images/                        报告插图
+└─ README.md
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+\begin{table}[htbp]
   \centering
   \caption{站点页面清单}
-  \begin{tabular}{p{3.2cm}p{1.6cm}p{8.2cm}}
+  \label{tab:pages}
+  \begin{tabular}{p{3.2cm}p{1.7cm}p{9.3cm}}
     \toprule
     \textbf{文件} & \textbf{类型} & \textbf{内容与作用} \\
     \midrule
-    \code{index.html} & 主页 & 开场动画结束后呈现双子画面，菜单以杂志目录形式排布于画面上方；本屏即为主页 \\
+    \code{index.html} & 主页 & 开场动画结束后呈现双子画面，菜单以杂志目录形式排布于画面上方，本屏即为主页 \\
     \code{mondstadt.html} & 地区页 & 蒙德：风魔龙与风神同源的真相，序章「捕风的异乡人」 \\
     \code{liyue.html} & 地区页 & 璃月：契约之城与「神明退场之后」的秩序实验，序章「辞行久远之躯」 \\
     \code{inazuma.html} & 地区页 & 稻妻：锁国令与雷电影五百年的告别，序章「白狐之野」 \\
@@ -101,230 +135,390 @@
     \code{fontaine.html} & 地区页 & 枫丹：五百年不落幕的独角戏与那条鲐鱼预言，第四章「罪与罚的加冕」 \\
     \code{natlan.html} & 地区页 & 纳塔：葬火之战、夜之国与玛薇卡押在五百年后的一场战争 \\
     \code{nodkrai.html} & 地区页 & 挪德卡莱：三个月亮、月髓与狂猎的伪装，第六章「空月之歌」 \\
-    \code{report.html} & 报告页 & 实验报告的网页摘要（完整报告见同目录 \code{docs/实验报告.pdf}） \\
+    \code{report.html} & 报告页 & 实验报告的网页摘要，完整报告见 \code{docs/实验报告.pdf} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-目录结构如下，全部资源位于站点根目录下，页面之间以相对路径互链：
+\subsection{素材组织与相对路径}
 
-\begin{center}
-\begin{minipage}{0.95\textwidth}
-\begin{verbatim}
-ui-U202615119/
-├─ index.html
-├─ mondstadt.html … nodkrai.html
-├─ report.html
-├─ assets/
-│  ├─ css/style.css
-│  ├─ js/main.js
-│  ├─ img/*.jpg｜*.webp
-│  └─ video/opening.mp4
-└─ docs/（实验报告 tex / html / pdf 与页面截图）
-\end{verbatim}
-\end{minipage}
-\end{center}
+站点内全部引用（样式表、脚本、图像、视频、页面互链）均为相对路径，例如 \code{assets/css/style.css}、
+\code{assets/img/mondstadt.webp}。因此把整站目录放到任意子目录、任意服务器下都能直接打开，不会出现
+资源 404；这也让 GitHub Pages「以仓库根目录为站点根、以 \code{index.html} 为默认页」的发布方式无需任何
+额外配置，不会出现「链接在本地能用、汇总到班级网页后全部失效」的老问题。
 
-\section{视觉与版式设计}
+原始素材是七张横版关键视觉与一段开场视频，全部按比例压缩为 JPEG 与 WebP 双格式（WebP 供支持它的浏览器
+使用，JPEG 作为兜底），视频重新封装为网页可播放的 H.264 MP4，时长约 10.1 秒、体积约 10.8\,MB。
 
-全站采用「编辑杂志风」：暖米纸画布配衬线大标题，层次完全依靠字号级差、留白与 1px 发丝线建立，
-不使用圆角、阴影与渐变，颜色退到只剩一个墨黑与一层暖米底，唯一暖色仅用于引文标记与选中态。
+\section{主页设计}
 
-\begin{table}[htb]
+\subsection{开场动画与揭示流程}
+
+主页用一个 \code{<video>} 元素承载开场动画：白色柱廊不断向前推进，最终穿过一道发光的大门收于白屏。
+为满足移动端浏览器的自动播放策略，视频同时设置 \code{autoplay muted playsinline}。视频播放结束后由
+\code{ended} 事件触发封面揭示：视频层淡出，刊头、目录菜单与双子画面依次淡入并上移 14\,px，
+形成杂志翻页般的节奏。
+
+除自动播放外，页面还提供三条手动路径——「跳过开场」按钮、点击视频区域、以及 Esc / 空格 / 回车键——
+并设置了 14 秒兜底定时器，确保在后台标签页等媒体播放被浏览器冻结的环境下依然能进入主页。
+对于开启「减少动态效果」的系统偏好（\code{prefers-reduced-motion: reduce}）的用户，视频层直接不显示，
+页面以静态封面呈现；同一会话内再次访问时通过 \code{sessionStorage} 跳过重复播放，
+在地址后加 \code{?nointro} 参数亦可直接进入，便于截图与分享。
+
+\subsection{编辑杂志风设计系统}
+
+全站采用「编辑杂志风」视觉：暖米纸画布配衬线大标题，层次完全依靠字号级差、留白与 1\,px 发丝线建立，
+\textbf{不使用圆角、阴影与渐变}；颜色退到只剩一个墨黑与一层暖米底，唯一暖色仅用于引文标记与关键词选中态。
+设计令牌集中在样式表顶部的 \code{:root} 中统一管理，具体取值见表~\ref{tab:tokens}。
+
+\begin{table}[htbp]
   \centering
   \caption{设计令牌一览}
-  \begin{tabular}{p{2.4cm}p{10.6cm}}
+  \label{tab:tokens}
+  \begin{tabular}{p{2.2cm}p{11.4cm}}
     \toprule
     \textbf{项目} & \textbf{取值与说明} \\
     \midrule
-    颜色 & 纸 \code{\#f9f8f6}、墨 \code{\#1c1c1c}、石墨 \code{\#6b7280}、陈玫 \code{\#816d70}（仅用于引文标记与选中态） \\
-    字体 & 标题、引文与数字用衬线体（Georgia / Songti SC / 宋体族）；正文、按钮与标签用无衬线体（Inter / 系统 UI 字体族），两者始终成对出现 \\
-    字级 & display 72px、heading-lg 48px、heading 36px、subheading 28px、正文 16/14px、栏目标签 12px 全大写且字距 0.2em \\
-    版式 & 页宽上限 1200px，主视觉 45/55 左右分栏，正文单栏或双栏、栏间距 48px，读宽控制在 34em 以内 \\
-    间距 & 以 8px 为基准单位，区块间距 96px（窄屏 64px），容器内边距桌面 48px、移动 24px \\
-    组件 & 反色直角按钮、下划线文本链接（从右向左 scale-x 展开，500ms）、发丝线卡片、栏目标签、左侧竖线引文 \\
+    颜色 & 纸 \code{\#f9f8f6}、墨 \code{\#1c1c1c}、石墨 \code{\#6b7280}、陈玫 \code{\#816d70}；灰阶层次靠透明度（文字 /60、/40，边框 /10）实现 \\
+    字体 & 标题、引文与数字用衬线体（Georgia / 宋体族），正文、按钮与栏目标签用无衬线体（Inter / 系统 UI 字体族），两者始终成对出现 \\
+    字级 & display 72\,px、heading-lg 48\,px、heading 36\,px、subheading 28\,px、正文 16 / 14\,px、栏目标签 12\,px 且全大写、字距 0.2\,em \\
+    版式 & 页宽上限 1200\,px，主视觉左右分栏，正文单栏或双栏，读宽控制在 34\,em 以内 \\
+    间距 & 以 8\,px 为基准单位，区块间距 96\,px（窄屏 64\,px），容器内边距桌面 48\,px、移动 24\,px \\
+    组件 & 反色直角按钮、下划线文本链接（自右向左 scale-x 展开，约 500\,ms）、发丝线分隔、左侧竖线引文 \\
+    动效 & 仅保留下划线展开与颜色反转两种手法，动效时长控制在 500\,ms 左右，与整站调性一致 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\section{关键技术实现}
+\subsection{封面构图与图片裁切}
 
-\subsection{相对路径与目录组织}
+主页是全站唯一需要「一屏说完」的页面，自上而下分为四层：纸色刊头（刊名、期号、大标题与导语）、
+杂志目录菜单（七个地区入口排成一行）、满幅双子画面、反色页脚。菜单位于画面上方，
+滚动一屏之内即可看到「目录—画面—页脚」的完整封面。
 
-站点内全部引用（样式、脚本、图片、视频、页面互链）均为相对路径，例如 \code{assets/css/style.css}、
-\code{../assets/img/mondstadt.webp}。因此把整站目录放到任意子目录、任意服务器下都能直接打开，不会出现资源 404；
-这也让 GitHub Pages 的「以仓库根目录为站点根、以 \code{index.html} 为默认页」的发布方式无需任何额外配置。
+封面画面最难处理的是\textbf{图片裁切}。原图分辨率为 1920$\times$1080，双子在画面中的纵向跨度约为 475\,px，
+头顶位于 $y \approx 270$、脚底位于 $y \approx 745$。若按 \code{object-fit: cover} 直接铺满一条扁平的横幅，
+上下两端会被裁掉，双子就会「站在画面边缘被切断」。为保证人物完整入镜，照片条的高度被设定为不小于
+宽度的 29\%，纵向焦点用 \code{object-position: 50\% 46\%} 对准双子本体中心（$505/1080 \approx 47\%$），
+并预留出约 24\,px 的头顶余量；同时把刊头与目录压缩到 364\,px，使 1366$\times$768 与 1920$\times$1080
+两种常见视口都能恰好在一屏内结束。窄屏下照片条改为固定高度的「双子特写」，整幅高度可见、仅左右裁切。
 
-\subsection{主页的开场动画}
-
-主页用一个 \code{<video>} 承载约 10 秒的开场动画（白色柱廊推进至发光大门后收于白屏），
-并置 \code{autoplay muted playsinline} 以满足移动端自动播放的限制。视频播放结束后由 \code{ended} 事件触发封面揭示：
-视频层淡出，刊头、目录菜单与双子画面依次淡入位移 14px。除自动播放外，页面还提供「跳过开场」按钮、点击视频区域跳过、
-Esc / 空格键跳过三条手动路径，并设置了 14 秒兜底定时器，确保在后台标签页等媒体播放被浏览器冻结的环境下依然能进入主页；
-使用 \code{prefers-reduced-motion: reduce} 的用户会直接看到静态封面。同一会话内再次访问时通过 \code{sessionStorage}
-跳过重复播放，链接后加 \code{?nointro} 参数亦可直接进入。
-
-\subsection{页面生成脚本与内容数据源}
-
-七个地区页的结构完全一致，若逐页手写极易出现层级与文案风格的漂移。因此把文案抽离为一份数据源
-\code{site\_data.py}（地区名称、英文名、序号、导语、剧情段落、关键词、地区档案条目、图片来源与说明），
-再由 \code{gen\_pages.py} 渲染出全部 HTML 页面。修改文案只需改动数据源一处，生成脚本会同步更新九个页面；
-同时也保证了「上一站 / 下一站」导航、页头导航高亮与目录顺序永远一致。
-
-\subsection{响应式与窄屏适配}
-
-布局使用 CSS Grid 搭建：主页为「刊头 / 目录 / 满幅图 / 页脚」四行网格，地区页为 45/55 两栏主视觉加单栏正文。
-断点设在 1080px、900px、720px 与 420px：900px 以下双栏正文合并为单栏、页头导航换行，720px 以下目录改为单列、字号收敛；
-窄屏下所有页面均无横向滚动（已由自动检查逐页验证）。
-
-\subsection{可访问性}
-
-\begin{itemize}
-  \item 提供「跳到正文 / 跳到目录」的跳转链接，键盘用户可直接越过导航。
-  \item 标题层级完整（一级标题 $\rightarrow$ 二级标题 $\rightarrow$ 正文），每页有唯一的 \code{h1}。
-  \item 当前页在页头导航中以 \code{aria-current="page"} 标注；关键词按钮使用 \code{aria-pressed} 表达选中态。
-  \item 所有可交互元素保留清晰的键盘焦点轮廓（2px 实线 $+$ 2px 偏移）。
-  \item 图片均有描述性 \code{alt} 文本；尊重 \code{prefers-reduced-motion} 与打印样式。
-\end{itemize}
-
-\subsection{交互设计}
-
-地区页的「关键词」一组按钮是唯一的交互控件：点击某个关键词，页面会为其对应的剧情段落加高亮标记（段末出现陈玫色圆点），
-同时其余关键词自动取消选中，再次点击同一关键词则还原。交互仅使用下划线展开与颜色反转两种手法，动效时长控制在 500ms 左右，
-与整站的杂志调性一致；陈玫色作为唯一暖色点缀，面积远低于一屏 2\% 的上限。
-
-\begin{quote}
-「七段旅途，七个国家，七段被反复讲述的故事。这是它们的简史。」
-\end{quote}
-
-\section{测试与验证}
-
-为避免「看上去没问题」的主观判断，测试环节全部脚本化：在同源 iframe 中加载真实页面，
-用程序化 \code{element.click()} 触发交互（自动化浏览器的合成点击不派发 DOM 事件，故不采用），
-并把每条断言的结果写回页面再导出比对。
-
-\begin{table}[htb]
+\begin{figure}[htbp]
   \centering
-  \caption{自动检查结果}
-  \begin{tabular}{p{3.4cm}p{3.2cm}p{6.4cm}}
-    \toprule
-    \textbf{检查项} & \textbf{范围} & \textbf{结果} \\
-    \midrule
-    无横向溢出 & 9 页 $\times$ 1440px / 375px & 全部通过，scrollWidth 等于 clientWidth \\
-    图片加载 & 9 页 & 全部通过，naturalWidth 均大于 0 \\
-    链接规范性 & 9 页 & 全部通过，无外链、无绝对路径、均为相对 .html \\
-    样式表生效 & 9 页 & 全部通过，计算背景色为 rgb(249,248,246) \\
-    开场动画切换 & 主页 & 通过：初始未揭示 $\rightarrow$ 跳过按钮点击后封面揭示、视频层隐藏 \\
-    目录顺序 & 主页 & 通过：蒙德 $>$ 璃月 $>$ 稻妻 $>$ 须弥 $>$ 枫丹 $>$ 纳塔 $>$ 挪德卡莱 \\
-    关键词交互 & 地区页 & 通过：aria-pressed 切换、段落高亮同步、互斥选中、可再次点击还原 \\
-    上下页导航 & 地区页 & 通过：首尾相连、指向不同地区 \\
-    断言总计 & 桌面 81 项 / 窄屏 36 项 & 117 项全部通过 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\subsection{主页与地区页版式}
-
-\begin{figure}[htb]
-  \centering
-  \includegraphics[width=0.48\textwidth]{images/index.jpg}
-  \includegraphics[width=0.48\textwidth]{images/mondstadt.jpg}
-  \caption{主页（目录菜单位于双子画面上方）与蒙德地区页}
+  \includegraphics[width=0.92\textwidth]{images/index.jpg}
+  \caption{主页：上方为杂志目录菜单，下方为双子画面（菜单在图片上方，本屏即为主页）}
   \label{fig:index}
 \end{figure}
 
-\begin{figure}[htb]
+\subsection{可访问性与降级}
+
+主页提供「跳到目录」的跳转链接，键盘用户可以直接越过导航；目录条目、页脚链接均保留清晰的键盘焦点轮廓；
+每一页有唯一的一级标题，当前页在页头导航中以 \code{aria-current="page"} 标注；
+所有图像都写有描述性的 \code{alt} 文本。打印样式会把封面转为纯白底、隐藏视频层与跳转链接，
+保证导出 PDF 时版面干净。
+
+\section{分页面设计}
+
+\subsection{地区页的通用结构}
+
+七个地区页共用一套四段式结构：\textbf{主视觉}（左侧序号与导语、右侧整幅 KV）、\textbf{剧情简述}
+（四段正文 + 一条编者按引文）、\textbf{关键词交互}、\textbf{地区档案}（五条档案条目），
+页尾是「上一站 / 下一站」翻页条，末尾一个地区页的「下一站」回到第一个，形成环形动线。
+
+关键词是页面上唯一的交互控件：点击某个关键词，页面会为它对应的剧情段落加高亮标记（段末出现陈玫色圆点），
+其余关键词自动取消选中，再次点击同一关键词则还原。选中状态用 \code{aria-pressed} 表达，
+满足键盘与读屏用户的使用习惯。
+
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.48\textwidth]{images/liyue.jpg}
-  \includegraphics[width=0.48\textwidth]{images/inazuma.jpg}
-  \caption{璃月与稻妻地区页}
+  \includegraphics[width=\textwidth]{images/4-1.png}
+  \caption{自动化检查结果：桌面端 81 项、窄屏端 36 项断言全部通过}
+  \label{fig:tests}
+\end{figure}
+
+\subsection{蒙德}
+
+蒙德是七国的起点，也是「风神与风魔龙同源」这一秘密的诞生地。序章「捕风的异乡人」里，
+荧与空在蒙德城外被风魔龙特瓦林袭击，随后被风神巴巴托斯救下；更大的转折是，
+风魔龙的名字叫「特瓦林」，而巴巴托斯正是被封印了五百年的风神——\textbf{岩神与风神共享同一个名字，
+这是提瓦特最早埋下的伏笔}。地区页用特瓦林与双子同框的 KV 作为主视觉，
+剧情段落则从「蒙德是自由的城邦」讲到特瓦林与巴巴托斯的千年恩怨，最后引出风元素与蒙德人的关系。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/mondstadt.jpg}
+  \caption{蒙德地区页：风魔龙与风神同源的真相}
+  \label{fig:mondstadt}
+\end{figure}
+
+\subsection{璃月}
+
+璃月的故事围绕「契约」展开。序章「辞行久远之躯」中，钟离以岩神身份与仙人订立千年契约，
+又在最后一步假死退场，把「神」的位置留给璃月人自己去回答。地区页以钟离与岩龙的 KV 作主视觉，
+剧情部分依次讲述岩王帝君与仙人的契约、葬礼的规格与假死的真相，以及旅行者被卷入其中的过程，
+关键词「契约」「假死」「帝君」分别高亮对应段落。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/liyue.jpg}
+  \caption{璃月地区页：契约之城与神明退场之后的秩序实验}
   \label{fig:liyue}
 \end{figure}
 
-\begin{figure}[htb]
+\subsection{稻妻}
+
+稻妻是「锁国」与「告别」的主题。序章「白狐之野」里，影向雷电将军斩下自己的眼、人形与神之心，
+将军却因姐姐的死亡与人民所托而选择永世雷狱，稻妻从此锁国。地区页以雷电将军与八重神子的 KV 作主视觉，
+剧情部分讲述锁国令、鸣神岛与前线的暗流，以及影在五百年的执念之后终于与将军和解的过程。
+
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.48\textwidth]{images/sumeru.jpg}
-  \includegraphics[width=0.48\textwidth]{images/fontaine.jpg}
-  \caption{须弥与枫丹地区页}
+  \includegraphics[width=0.9\textwidth]{images/inazuma.jpg}
+  \caption{稻妻地区页：锁国令与雷电影五百年的告别}
+  \label{fig:inazuma}
+\end{figure}
+
+\subsection{须弥}
+
+须弥把「知识」变成了信仰与负担。第三章「虚空的乱章」中，虚空在被清除之后继续运作，
+小草神纳西妲被囚于净善宫，学者们的研究被当作供品供奉。地区页以须弥群像的 KV 作主视觉，
+剧情部分梳理学者与教令院的关系、净善宫囚禁事件，以及纳西妲与旅行者最终达成「平等合作」的结局，
+关键词「虚空」「学者」「约定」分别指向不同段落。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/sumeru.jpg}
+  \caption{须弥地区页：被供奉的知识与被囚禁的学者}
   \label{fig:sumeru}
 \end{figure}
 
-\begin{figure}[htb]
+\subsection{枫丹}
+
+枫丹的核心是「审判」与「表演」。第四章「罪与罚的加冕」中，水神芙宁娜以人类之身扮演神座五百年，
+只为了维持一个「既定结局」的预言；那条被判有罪的鲐鱼预言，最终指向了神明本身。
+地区页以枫丹众角色的 KV 作主视觉，剧情部分讲述法庭、独角戏与预言，
+并在结尾点出「谁在审判谁」的追问。
+
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.48\textwidth]{images/natlan.jpg}
-  \includegraphics[width=0.48\textwidth]{images/nodkrai.jpg}
-  \caption{纳塔与挪德卡莱地区页}
+  \includegraphics[width=0.9\textwidth]{images/fontaine.jpg}
+  \caption{枫丹地区页：五百年不落幕的独角戏与那条鲐鱼预言}
+  \label{fig:fontaine}
+\end{figure}
+
+\subsection{纳塔}
+
+纳塔的故事发生在「葬火之战」之后。夜之国将太阳偷走，玛薇卡与六位英雄以牺牲自己为代价点燃火神之心，
+换来五百年的等待，只为一场必须由后代完成的战争。地区页以玛薇卡与六英雄的 KV 作主视觉，
+剧情部分梳理火神之心、夜之国的真相与「希巴拉克」之名，并把重点放在玛薇卡与「队长」的赌约上——
+五百年前签下的契约，恰好要在五百年后由她自己赴约。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{images/natlan.jpg}
+  \caption{纳塔地区页：葬火之战、夜之国与一场押在五百年后的战争}
   \label{fig:natlan}
 \end{figure}
 
-\begin{figure}[htb]
+\subsection{挪德卡莱}
+
+挪德卡莱是最新的一站，主题是「伪装与月相」。第六章「空月之歌」中，
+那夏镇的人们世代伪装成「霜月之子」以躲避真正的狂猎，三轮月亮各自对应不同的月份与规则。
+地区页以菈乌玛、菲林斯等新角色的 KV 作主视觉，剧情部分解释那夏镇与月髓的关系、
+猎月人雷利尔与狂猎拟态的真相，关键词「月」「拟态」「誓约」分别高亮相应段落。
+
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.75\textwidth]{images/report.jpg}
+  \includegraphics[width=0.9\textwidth]{images/nodkrai.jpg}
+  \caption{挪德卡莱地区页：三个月亮、月髓与狂猎的伪装}
+  \label{fig:nodkrai}
+\end{figure}
+
+\subsection{实验报告网页版}
+
+报告页是站内的补充材料，用与主页一致的设计语言排布实验目的、环境、需求分析、
+技术实现、测试结果、版本管理与总结，并附上各页面截图，便于不打开 PDF 时也能快速浏览要点。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{images/report.jpg}
   \caption{实验报告网页版（\code{report.html}）}
   \label{fig:report}
 \end{figure}
 
-\section{版本管理与发布}
+\subsection{页面生成脚本与内容数据源}
 
-站点使用 Git 管理，按「初始化 $\rightarrow$ 素材 $\rightarrow$ 设计系统 $\rightarrow$ 页面 $\rightarrow$ 脚本 $\rightarrow$ 报告」
-的顺序分阶段提交，使每一次提交对应一个可回溯的成果阶段。
+七个地区页结构完全一致，若逐页手写，极易出现层级、文案风格与导航顺序的漂移。因此把文案抽离为一份
+数据源（地区名称、英文名、序号、导语、剧情段落、关键词、地区档案条目、图片来源与图注），
+再由生成脚本渲染出全部 HTML 页面：修改文案只需改动数据源一处，生成脚本会同步更新九个页面，
+同时也保证了「上一站 / 下一站」导航、页头导航高亮与目录顺序永远一致。这正是本作品中
+「内容与结构分离」的一次实际运用。
 
-\begin{table}[htb]
+\section{网页设计小结}
+
+\subsection{遇到的问题与解决}
+
+\begin{enumerate}
+  \item \textbf{封面人物被裁切。}初版主页用一条扁平的横幅承载双子画面，人物头部与脚部都被切掉。
+        解决办法不是简单调参数，而是先用标尺量出人物在原图中的精确位置（$y \approx 270 \sim 745$），
+        再由此反推照片条的高度下限（不小于宽度的 29\%），并把纵向焦点对准人物中心。
+        改造后，1920$\times$1080、1440$\times$900、1366$\times$768、768$\times$1024 与 375$\times$812
+        五种视口下都验证了人物完整入镜。
+  \item \textbf{图片撑破网格行。}封面照片用 \code{object-fit: cover} 铺满，但 \code{<img>} 的百分比高度
+        在高度自适应的容器里会回退为自然高度，把栅格行顶开。解决办法是让 \code{<picture>} 绝对定位填充，
+        图片自身再以 100\% 宽高裁切。
+  \item \textbf{窄屏文字溢出。}375\,px 视口下部分中文标题被截断。排查发现是无头浏览器的
+        \code{--window-size} 并非真实视口尺寸（实测视口比请求值小 34$\times$144），
+        截图只是被裁掉而已；随后改用同源 iframe 精确设置视口宽度复测，确认页面本身并无横向溢出。
+  \item \textbf{自动化点击不生效。}浏览器自动化工具的合成点击不派发 DOM 事件，
+        页面上的点击监听完全收不到。解决办法是在同源 iframe 中改用程序化 \code{element.click()}，
+        并把每条断言的结果写回页面再导出比对，交互验证才真正跑通。
+  \item \textbf{截图偶发空白。}无头浏览器在未开启完整合成阶段时，图片图层会间歇性不绘制，
+        导致截图看起来「整页都白」。解决办法是在截图参数里补上完整绘制选项，
+        再以「文件体积不小于阈值」作为重试判据，连续三次失败才判为不通过；
+        报告中的九张插图正是这样逐张确认过的。
+\end{enumerate}
+
+\subsection{自动化测试与验证}
+
+为避免「看上去没问题」的主观判断，测试环节全部脚本化，结果如图~\ref{fig:tests} 与表~\ref{tab:test} 所示。
+
+\begin{table}[htbp]
+  \centering
+  \caption{自动检查项目与结果}
+  \label{tab:test}
+  \begin{tabular}{p{3.6cm}p{3.6cm}p{6.4cm}}
+    \toprule
+    \textbf{检查项} & \textbf{范围} & \textbf{结果} \\
+    \midrule
+    无横向溢出 & 9 页 $\times$ 1440\,px / 375\,px & 全部通过，\code{scrollWidth} 等于 \code{clientWidth} \\
+    图片加载 & 9 页 & 全部通过，\code{naturalWidth} 均大于 0 \\
+    链接规范性 & 9 页 & 全部通过，无外链、无绝对路径、均为相对 \code{.html} \\
+    样式表生效 & 9 页 & 全部通过，计算背景色为 \code{rgb(249,248,246)} \\
+    开场动画切换 & 主页 & 通过：初始未揭示 $\rightarrow$ 跳过按钮点击后封面揭示、视频层隐藏 \\
+    目录顺序 & 主页 & 通过：蒙德 $>$ 璃月 $>$ 稻妻 $>$ 须弥 $>$ 枫丹 $>$ 纳塔 $>$ 挪德卡莱 \\
+    关键词交互 & 地区页 & 通过：\code{aria-pressed} 切换、段落高亮同步、互斥选中、可再次点击还原 \\
+    上下页导航 & 地区页 & 通过：首尾相连、指向不同地区 \\
+    封面人物完整 & 主页 & 通过：五种视口下双子的纵向可见范围均完整包含人物 \\
+    断言总计 & 桌面 81 项 / 窄屏 36 项 & \textbf{117 项全部通过} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{版本管理与发布}
+
+站点使用 Git 管理，按「初始化 $\rightarrow$ 素材 $\rightarrow$ 设计系统 $\rightarrow$ 页面 $\rightarrow$
+脚本 $\rightarrow$ 报告」的顺序分阶段提交，使每一次提交对应一个可回溯的成果阶段，
+也便于用 \code{git revert} 精确回退某一步。提交记录见表~\ref{tab:git}。
+
+\begin{table}[htbp]
   \centering
   \caption{提交记录}
-  \begin{tabular}{p{1.8cm}p{4.2cm}p{7cm}}
+  \label{tab:git}
+  \begin{tabular}{p{1.8cm}p{4.6cm}p{7.2cm}}
     \toprule
     \textbf{阶段} & \textbf{提交说明} & \textbf{包含内容} \\
     \midrule
-    chore & 初始化网页作业项目结构 & 目录骨架、.gitignore、.gitattributes \\
-    feat & 加入图像与开场视频素材 & 七张地区 KV、双子画面、开场视频（压缩后的 jpg/webp） \\
-    feat & 建立编辑杂志风设计系统 & assets/css/style.css、assets/js/main.js \\
-    feat & 完成主页与七个地区页面 & index.html 与七个地区页、report.html \\
-    docs & 补充实验报告与页面截图 & docs/ 下的 tex、html、pdf 与九张截图 \\
+    \code{chore} & 初始化网页作业项目结构 & 目录骨架、\code{.gitignore}、\code{.gitattributes} \\
+    \code{feat} & 加入图像与开场视频素材 & 七张地区 KV、双子画面、开场视频（压缩后的 jpg / webp） \\
+    \code{feat} & 建立编辑杂志风设计系统 & \code{assets/css/style.css}、\code{assets/js/main.js} \\
+    \code{feat} & 完成主页与七个地区页面 & \code{index.html} 与七个地区页、\code{report.html} \\
+    \code{fix} & 修正封面裁切与窄屏版式 & 照片条高度随宽度自适应、目录单行七列、封面人物完整入镜 \\
+    \code{docs} & 补充实验报告与页面截图 & \code{docs/} 下的 tex、pdf、模板文件与页面截图 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 发布方式为 GitHub Pages：新建仓库并推送本目录后，在仓库 Settings $\rightarrow$ Pages 中把 Source 选为
 「Deploy from a branch」、分支选 main、根目录选 /(root)，即可得到形如
-\url{https://<用户名>.github.io/ui-U202615119/} 的访问地址；由于站点使用相对路径且以 \code{index.html} 为默认页，
-线上与本地完全一致。提交材料为整站 zip 压缩包（由 \code{git archive} 生成，天然不含 \code{.git} 目录）与本报告 PDF。
+\url{https://<用户名>.github.io/ui-U202615119/} 的访问地址；由于站点使用相对路径且以 \code{index.html}
+为默认页，线上与本地完全一致。提交材料为整站 zip 压缩包（由 \code{git archive} 生成，天然不含 \code{.git}
+目录）与本报告 PDF。
 
-\begin{framed}
-\small
-提交前需补充的信息：班级、指导教师姓名；以及用于推送的 GitHub 账号（本地仓库的提交者邮箱应改为与 GitHub 账号一致的地址，
-否则贡献记录不会关联到本人）。
-\end{framed}
+\subsection{不足与改进方向}
 
-\section{总结与不足}
+本站以展示为主，尚未提供检索与筛选功能；页面素材取自游戏原画，若公开部署需自行确认版权与署名要求；
+开场视频体积约 10.8\,MB，在低端移动设备上首次加载仍有优化空间，后续可考虑转码为更小体积的码率或裁剪为
+更短的片段。此外，报告正文中的班级与指导教师信息在定稿前需再次核对。
 
-本次实验完整走通了静态网站从设计到交付的全流程。通过把文案抽离为统一数据源、再用脚本批量生成页面，
-我第一次体会到「内容与结构分离」对多页面站点的维护价值；通过脚本化断言，我也认识到网页的「好看」必须与「可测量」同时成立——
-本次正是靠自动检查才发现并修正了图片百分比高度撑破网格行、窄屏文字溢出等肉眼容易忽略的问题。
+\section{课程的收获和建议}
 
-不足之处有三：其一，站点以展示为主，尚未提供检索与筛选功能；其二，页面素材取自游戏原画，
-若公开部署需自行确认版权与署名要求；其三，开场视频体积约 10.8MB，在低端移动设备上首次加载仍有优化空间，
-后续可考虑转码为更小体积的 H.264 码率或裁剪为短片段。
+\subsection{计算机基础知识}
 
-\section*{附录 A\quad 源文件说明}
+本专题让我第一次把「网页」看成一件有结构的作品，而不是一堆标签的堆叠。以前写页面，
+想到的是「怎么让它显示出来」；这次才意识到，决定网页观感的是层次、留白与节奏，
+而这些都可以被整理成规则写进样式表。课程中讲到的文件与目录、路径与相对路径、
+字符编码这几项看似基础，却直接决定了这个作品能不能「换台电脑照样打开」——
+相对路径这一条，我在做完框架图之后才真正体会到它的价值。
+建议在专题中增加一个「同一份素材做两套配色」的动手练习，用对比让学生直观感受层次与配色规范的作用。
+
+\subsection{文档撰写工具LaTeX}
+
+此前只在 Word 里写过报告，这次用课程提供的 \code{Experimental\_Report.cls} 模板排版，
+最大的感受是「格式」与「内容」可以完全分离：模板负责封面、目录、页眉页脚与章节分页，
+作者只管写正文与插图，格式不会出现「这一段字体忽然不对了」的情况。
+另一个收获是学会了用 \code{\textbackslash ref} 与 \code{\textbackslash label} 管理交叉引用——
+图、表、章节的编号和页码都自动维护，改动顺序也不会错乱。
+建议在专题中把「模板文件放在一起、用相对路径引用插图」这一做法讲透，
+这与网页作业中的相对路径是同一个思想，课程内容之间其实可以互相印证。
+
+\subsection{编程工具Python}
+
+Python 在本次作业里承担了素材处理与页面生成两件事：用 Pillow 把七张原画压缩为 JPEG 与 WebP、
+统一尺寸与色彩模式，用标准库脚本批量渲染九个 HTML 页面。最大的体会是
+「把重复劳动交给脚本」带来的踏实感：文案改动只需改一处数据源，
+结构与导航的一致性由脚本保证，不再依赖人眼逐页核对。
+此外，用 Python 驱动无头浏览器做批量截图与断言自检，也让我第一次体会到
+「程序化验证」比「手动点一遍」可靠得多。建议在专题中补充一节
+「用脚本生成重复结构」的例子，哪怕只是一个 20 行的批量改名脚本，也能显著改变学生对自动化的直觉。
+
+\subsection{图像设计软件Photoshop}
+
+本次作业的素材处理主要用 Pillow 完成批量压缩，但选材与裁切本身仍然依赖图像软件的直觉：
+哪些区域适合做主视觉、人物在画面中的位置、裁切后视线是否还落在主体上，
+这些判断 Photoshop 带来的训练。真正让我记住的是这次封面裁切的教训：
+裁切不是「随便拉一拉」，而是先量出主体的位置再决定画框的比例，
+技术手段（\code{object-fit}、\code{object-position}）只是把判断准确地执行出来。
+建议在专题中多演示「先分析画面构成、再动手裁切」的过程，让学生明白构图是可以被量化的。
+
+\subsection{版本管理软件Git}
+
+Git 是本专题里最实用的工具。分阶段提交之后，每一步都可回溯；封面裁切出问题时的
+「再改一版、对比着看」，以及用 \code{git revert} 撤销某一次提交而不影响其他改动，
+都让我第一次体会到版本管理带来的安全感。用 \code{git archive} 生成提交用的压缩包，
+既保证了压缩包里不含 \code{.git} 目录，也保证了打包内容与仓库记录严格一致。
+建议在专题中增加一个「用 Git 找回误删文件」的现场演示，比讲解命令更有说服力。
+
+\subsection{网页制作Dreamweaver}
+
+虽然本次作业的代码主要用编辑器与脚本完成，但 Dreamweaver 课上讲到的「可视化视图与代码视图对照」
+仍然有用：它让我在调试时能快速确认某个元素究竟嵌套在哪一层、类名是否写对。
+可视化编辑的价值不在于替人写代码，而在于提供一个「立刻看到结果」的反馈闭环。
+建议在专题中保留这一部分，同时补充一点：现代网页制作中大量结构是重复的，
+真正需要熟练的是「看懂并改造别人的结构」，而不是从零手打。
+
+\appendix
+
+\section{源文件说明}
 
 \begin{itemize}
   \item \code{index.html}、七个地区页、\code{report.html}：由生成脚本输出，可直接阅读与手工微调。
   \item \code{assets/css/style.css}：全站设计系统，含设计令牌、排版工具类、组件与响应式规则。
   \item \code{assets/js/main.js}：开场动画揭示、关键词高亮、返回顶部三处交互。
   \item \code{assets/img/}、\code{assets/video/}：经压缩的图像与开场视频。
-  \item \code{docs/实验报告.tex}：本文件，符合课程模板的 LaTeX 源；同目录的 \code{latex-template/} 为课程提供的模板文件与校徽、中文字体。
-  \item \code{docs/实验报告.html} 与 \code{docs/实验报告.pdf}：网页版报告与成品 PDF。
-  \item \code{docs/images/}：报告中的九张页面截图。
+  \item \code{docs/实验报告.tex}：本文件的源文件，符合课程模板；同目录的 \code{latex-template/}
+        为课程提供的模板类文件、校徽与中文字体。
+  \item \code{docs/images/}：报告插图，含站点框架图、九张页面截图与自动化检查结果图。
 \end{itemize}
 
-\section*{附录 B\quad 参考资料}
+\section{参考资料}
 
 \begin{itemize}
-  \item 课程实验指导：《计算机基础》网页制作实验（考试要求、常见问题、实验六网页制作）。
+  \item 课程实验指导：《计算机基础》实验指导（考试要求、常见问题、实验六网页制作与实验报告模板）。
   \item 课程提供的实验报告模板：\code{Experimental\_Report.cls}。
   \item 《原神》官方剧情文本与社区剧情资料：蒙德、璃月、稻妻、须弥、枫丹、纳塔与挪德卡莱各章主线。
-  \item MDN Web Docs：HTML5 视频元素、CSS Grid 与自定义属性、ARIA 属性、prefers-reduced-motion。
+  \item MDN Web Docs：HTML5 视频元素、CSS Grid 与自定义属性、ARIA 属性、\code{prefers-reduced-motion}。
+  \item Pillow 官方文档：图像压缩与格式转换。
 \end{itemize}
 
 \end{document}

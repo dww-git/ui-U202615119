@@ -103,7 +103,13 @@
 \LoadClass[a4paper]{article}
 %页面基本设置
 \RequirePackage[AutoFakeBold=true,AutoFakeSlant=true]{xeCJK}[2017/08/08]
-\RequirePackage[zihao=-4,UTF8,heading=true\HGP@fontset]{ctex}[2016/12/27]
+%【兼容 TeX Live 2026 的最小改动】原写作
+%   \RequirePackage[zihao=-4,UTF8,heading=true\HGP@fontset]{ctex}[2016/12/27]
+% 新版 l3keys 在拆分选项列表时会把末尾未展开的宏并入 heading 的取值，
+% 导致 “only accepts the values 'true' and 'false'” 而无法编译。
+% 这里先用 \edef 把字体选项展开成一个完整列表再交给 ctex，排版效果不变。
+\edef\HGP@ctexopts{zihao=-4,UTF8,heading=true\HGP@fontset}
+\RequirePackage[\HGP@ctexopts]{ctex}
 
 %
 %	---	定义页边距
@@ -446,7 +452,7 @@
 		{logo color}{
 			\IfStrEqCase{#2}{
 				{green}{\def\HGP@titlecolor{HUSTGreen.eps}}
-				{black}{\def\HGP@titlecolor{HUSTBlack.eps}}
+				{black}{\def\HGP@titlecolor{HUSTBlack.pdf}} %【兼容改动】改用同目录下的 PDF 版校徽
 			}[\ClassWarning{\HGP@name}{There's no such value for #1 (maketitle)}]
 		}
 		{line length}{\def\HGP@titlelength{#2}}
@@ -472,7 +478,7 @@
 }
 %重置命令maketitle
 \renewcommand{\maketitle}[1][12em]{
-	\def\HGP@titlecolor{HUSTBlack.eps}
+	\def\HGP@titlecolor{HUSTBlack.pdf} %【兼容改动】xdvipdfmx 无法解析 Illustrator 生成的 EPS，改用同目录的 PDF 版
 	\def\HGP@titlelength{12em}
 	\def\HGP@titlelinefont{}
 	\maketitlearg{#1}
