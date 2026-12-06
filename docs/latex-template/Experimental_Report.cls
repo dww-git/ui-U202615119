@@ -103,6 +103,15 @@
 \LoadClass[a4paper]{article}
 %页面基本设置
 \RequirePackage[AutoFakeBold=true,AutoFakeSlant=true]{xeCJK}[2017/08/08]
+
+%【兼容改动·跨平台】若当前系统没有 Windows 专有的中文字体（如微软雅黑），
+%   例如在 Overleaf 等 Linux 在线 LaTeX 平台上编译时，fontset=windowsnew
+%   会找不到字体而直接报错。此处自动改用 TeX Live 自带的 Fandol 字体集
+%   （宋/黑/楷/仿齐全），排版效果基本一致，且任何平台都能编译通过。
+%   注：xeCJK 已连带载入 fontspec，故 \IfFontExistsTF 此处可用。
+\IfFontExistsTF{Microsoft YaHei}{}{%
+  \def\HGP@fontset{,fontset=fandol}%
+}
 %【兼容 TeX Live 2026 的最小改动】原写作
 %   \RequirePackage[zihao=-4,UTF8,heading=true\HGP@fontset]{ctex}[2016/12/27]
 % 新版 l3keys 在拆分选项列表时会把末尾未展开的宏并入 heading 的取值，
@@ -124,10 +133,22 @@
 %	---	定义字体
 %
 %用于设置非常用字体
-\setmainfont{Times New Roman}
+%【兼容改动·跨平台】Windows 上沿用 Times New Roman；其它平台（如 Overleaf）
+%   回退到 TeX Live 自带的 TeX Gyre Termes（Times 的开源兼容字体，字宽度量一致）。
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}%
+}{%
+  \setmainfont{TeX Gyre Termes}%
+}
 \RequirePackage{fontspec}
 %论文封面使用华文中宋
-\setCJKfamilyfont{hwzs}{STZhongsong}
+%【兼容改动·跨平台】Windows 上用系统安装的华文中宋；若系统没有（如在线编译平台），
+%   则改用随模板一并提供的 STZhongsong.ttf（需与本文件放在同一目录）。
+\IfFontExistsTF{STZhongsong}{%
+  \setCJKfamilyfont{hwzs}{STZhongsong}%
+}{%
+  \setCJKfamilyfont{hwzs}[Path=./]{STZhongsong.ttf}%
+}
 \newcommand{\huawenzhongsong}{\CJKfamily{hwzs}}
 \newfontfamily\hwzsAll{STZhongsong}[
 	BoldFont={STZhongsong},

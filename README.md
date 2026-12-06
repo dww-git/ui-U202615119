@@ -6,7 +6,7 @@
 
 * 课程：《计算机基础》网页设计实验
 * 作者：丁文武 · U202615119 · 计算机2607班 · 指导教师 李榕 · 华中科技大学
-* 交付物：整站 zip 压缩包 + `docs/实验报告.pdf`（课程 LaTeX 模板编译，26 页）
+* 交付物：整站 zip 压缩包 + `docs/实验报告.pdf`（课程 LaTeX 模板编译，27 页）
 
 ---
 
@@ -31,14 +31,15 @@ ui-U202615119/
 ├─ index.html            主页
 ├─ mondstadt.html …      七个地区页
 ├─ report.html           实验报告网页版
+├─ .nojekyll             让 GitHub Pages 跳过 Jekyll 构建，按原样发布目录
 ├─ assets/
 │  ├─ css/style.css      设计系统（令牌 / 排版 / 组件 / 响应式）
-│  ├─ js/main.js         开场动画、关键词高亮、返回顶部
+│  ├─ js/main.js         开场揭示、关键词高亮、滚动进场、阅读进度等
 │  ├─ img/               压缩后的 jpg 与 webp 图片
 │  └─ video/opening.mp4  开场动画
 ├─ docs/
 │  ├─ 实验报告.tex       LaTeX 源文件（课程模板，XeLaTeX 编译）
-│  ├─ 实验报告.pdf       成品报告（模板编译，26 页）
+│  ├─ 实验报告.pdf       成品报告（模板编译，27 页）
 │  ├─ images/            报告插图：站点框架图、九张页面截图、自检结果图
 │  └─ latex-template/    模板类文件、校徽（PDF 版）与中文字体
 └─ README.md
@@ -55,11 +56,18 @@ xelatex 实验报告.tex      # 第二遍：目录页码与交叉引用定稿
 ```
 
 需要把 `latex-template/` 下的类文件与字体、`images/` 下的插图放在 `实验报告.tex` 同一目录。
-`latex-template/Experimental_Report.cls` 相对课程原版只做了两处兼容改动（均已加中文注释）：
+`latex-template/Experimental_Report.cls` 相对课程原版只做了兼容改动（均已加中文注释，排版效果不变）：
 
 1. ctex 选项列表末尾的宏改为先用 `\edef` 展开，避免新版 l3keys 把 `heading` 取成 `true{}` 而报错；
 2. 封面校徽改用同目录下的 `HUSTBlack.pdf`（xdvipdfmx 无法解析 Illustrator 生成的 EPS，
-   该 PDF 由课程模板自带的 `Experimental_Report.pdf` 封面矢量裁切而来）。
+   该 PDF 由课程模板自带的 `Experimental_Report.pdf` 封面矢量裁切而来）；
+3. 跨平台字体回退三处 —— 缺少微软雅黑时改用 TeX Live 自带的 Fandol 字体集、
+   缺少 Times New Roman 时改用 TeX Gyre Termes、缺少系统华文中宋时改用随模板附带的
+   `STZhongsong.ttf`。这样报告在 Overleaf 等 Linux 在线编译平台上也能直接编译出中文，
+   对应课程 FAQ 中「latex 编译出错 / 汉字显示不全」的常见问题。
+
+> 上传编译时请把 `实验报告.tex`、`Experimental_Report.cls`、`HUSTBlack.pdf`、`HUSTGreen.eps`、
+> `STZhongsong.ttf` 与 `images/` 放在同一目录，编译器选 **XeLaTeX**。
 
 
 ## 设计规范
@@ -116,9 +124,11 @@ python -m http.server 8823 --bind 127.0.0.1
 
 3. 仓库 **Settings → Pages**：Source 选 *Deploy from a branch*，Branch 选 `main`，
    Folder 选 `/ (root)`，保存后等待 1～2 分钟。
-4. 访问 `https://<用户名>.github.io/ui-U202615119/` 逐页检查八个页面是否正常打开。
+4. 访问 `https://<用户名>.github.io/ui-U202615119/` 逐页检查九个页面是否正常打开。
 
-> 提醒：本地仓库的提交者邮箱请改成与 GitHub 账号一致的地址，否则贡献记录不会关联到本人。
+> 提醒一：本地仓库的提交者邮箱请改成与 GitHub 账号一致的地址，否则贡献记录不会关联到本人。
+> 提醒二：仓库根目录的 `.nojekyll` 是空的占位文件，用于让 Pages 跳过 Jekyll 构建流程，
+> 直接按原样发布目录内容——这正是课程 FAQ 中「本地看得到图片、发布出去却 404」一类问题的根治办法。
 
 ## 打包提交
 
