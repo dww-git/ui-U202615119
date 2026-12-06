@@ -468,6 +468,27 @@ button {
   display: none;
 }
 
+/* 载入提示：视频起播前给出明确反馈，避免画面停在首帧时看起来像卡死 */
+.stage__loading {
+  position: absolute;
+  z-index: 6;
+  right: 24px;
+  bottom: 76px;
+  margin: 0;
+  padding: 6px 12px;
+  background: rgba(28, 28, 28, 0.35);
+  color: var(--color-paper);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: 0.9;
+  transition: opacity 300ms ease;
+}
+
+.stage__loading[hidden] {
+  display: none;
+}
+
 .cover {
   position: relative;
   z-index: 1;
@@ -1346,6 +1367,7 @@ button {
 @media print {
   .stage__video,
   .stage__skip,
+  .stage__loading,
   .topbar,
   .progress {
     display: none !important;

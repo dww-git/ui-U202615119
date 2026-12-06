@@ -16,6 +16,7 @@
     var stage = document.getElementById('stage');
     var video = document.getElementById('opening');
     var skip = document.getElementById('skip');
+    var loading = document.getElementById('loading');
     if (!stage || !video) return;
 
     var entered = false;
@@ -43,6 +44,7 @@
       stage.classList.add('is-entered');
       video.classList.add('is-hidden');
       if (skip) skip.hidden = true;
+      if (loading) loading.hidden = true;
       remember();
     }
 
@@ -85,8 +87,27 @@
         }
       }
     });
-    // 兜底：最长等待 14 秒
-    window.setTimeout(enter, 14000);
+    // 兜底策略分两种情况计时，且都以「实际起播」为界：
+    //   1) 30 秒内始终没有起播（网络太慢 / 浏览器拦截了自动播放）
+    //      → 直接揭示封面，避免页面长期卡在视频第一帧上；
+    //   2) 一旦开始播放，就从起播时刻起算 16 秒（片长 10 秒 + 余量），
+    //      仍未收到 ended 事件才揭示封面。
+    // 注意：不能从页面加载就开始倒计时。否则视频还在慢速缓冲时就被切走，
+    //       表现就是「只看到第一帧，然后自动切到主界面」。
+    var startWatchdog = window.setTimeout(function () {
+      if (video.ended || !video.paused) return;
+      enter();
+    }, 30000);
+
+    var finishTimer = null;
+    video.addEventListener('playing', function () {
+      window.clearTimeout(startWatchdog);
+      if (loading) loading.hidden = true;
+      if (finishTimer) return;
+      finishTimer = window.setTimeout(function () {
+        if (!video.ended) enter();
+      }, 16000);
+    });
   }
 
   /* ---------------------------------------------------------- 关键词 */
