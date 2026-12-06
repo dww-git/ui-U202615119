@@ -60,6 +60,24 @@
     }
     // 点击视频本身也视为跳过
     video.addEventListener('click', enter);
+
+    // 主动调用 play()：部分移动端浏览器仅凭 autoplay 属性并不会真正起播。
+    // 同时把 muted 由「属性」显式同步为「属性值」，否则会被自动播放策略判定为
+    // 有声音而拦截（这是移动端自动播放失败最常见的原因）。
+    video.muted = true;
+    try {
+      var autoplay = video.play();
+      if (autoplay && typeof autoplay.catch === 'function') {
+        autoplay.catch(function (err) {
+          // 仅在「自动播放被浏览器拦截」时立即揭示封面；
+          // 其他中断（例如加载被打断）交给下面的兜底定时器处理。
+          if (err && err.name === 'NotAllowedError') enter();
+        });
+      }
+    } catch (e) {
+      /* 老浏览器不返回 Promise，忽略即可，封面仍由兜底逻辑揭示 */
+    }
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
         if (!entered && document.activeElement !== skip) {
