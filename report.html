@@ -40,10 +40,10 @@
   </dl>
   <div class="report__grid">
 <section data-reveal><h2>一、实验目的</h2><p>掌握静态网页的基本结构与语义化标签的使用方法，能够独立完成一个多页面网站的设计与制作；学会在本地站点中正确组织目录结构、使用相对路径引用图片与视频等资源；掌握使用 Git 进行版本管理、把作品发布到 GitHub Pages 并进行线上访问测试的完整流程；能够按照课程模板撰写实验报告并导出为 PDF。</p></section>
-<section data-reveal><h2>二、作品概述</h2><p>本作品名为《提瓦特纪事》，是一个以「原神」世界观为主题的多页面静态网站，共 8 个页面：1 个主页与 7 个地区页。所有页面均由同一套页面生成脚本依据统一的内容数据源渲染，保证结构、命名与文案风格的一致性。</p><ul><li>index.html：主页。以一段 10 秒的开场动画（白色柱廊推进至发光大门）引入，动画结束后呈现双子画面，菜单以杂志目录形式排布在画面上方。</li><li>mondstadt.html / liyue.html / inazuma.html / sumeru.html / fontaine.html / natlan.html / nodkrai.html：蒙德、璃月、稻妻、须弥、枫丹、纳塔、挪德卡莱七个地区页，每页包含剧情简述与地区档案。</li><li>report.html：实验报告的网页版，与导出的 PDF 内容一致。</li></ul></section>
+<section data-reveal><h2>二、作品概述</h2><p>本作品名为《提瓦特纪事》，是一个以「原神」世界观为主题的多页面静态网站，共 9 个页面：1 个主页、7 个地区页与 1 个报告页。所有页面均由同一套页面生成脚本依据统一的内容数据源渲染，保证结构、命名与文案风格的一致性。</p><ul><li>index.html：主页。以一段 10 秒的开场动画（白色柱廊推进至发光大门）引入，动画结束后呈现双子画面，菜单以杂志目录形式排布在画面上方。</li><li>mondstadt.html / liyue.html / inazuma.html / sumeru.html / fontaine.html / natlan.html / nodkrai.html：蒙德、璃月、稻妻、须弥、枫丹、纳塔、挪德卡莱七个地区页，每页包含剧情简述与地区档案。</li><li>report.html：实验报告的网页版，与导出的 PDF 内容一致。</li></ul></section>
 <section data-reveal><h2>三、设计说明</h2><p>整体采用「编辑杂志风」：暖米纸底色（#f9f8f6）、墨黑正文（#1c1c1c）、石墨次要文字（#6b7280），以及唯一暖色点缀陈玫（#816d70）。整套系统不使用圆角、阴影与渐变，层次完全依靠字号级差、留白与 1px 发丝线建立。</p><ul><li>字体：标题、引文与数字统一使用衬线体（Georgia / Songti SC / 宋体族），正文、按钮与标签使用无衬线体（Inter / 系统 UI 字体族），两者始终成对出现。</li><li>字级：display 72px、heading-lg 48px、heading 36px、subheading 28px、正文 16/14px、栏目标签 12px 全大写、字距 0.2em。</li><li>版式：页面宽度上限 1200px，主视觉为 45/55 左右分栏，正文单栏或双栏、栏间距 48px，区块间距 96–128px，阅读宽度控制在 34em 以内。</li><li>组件：反色直角按钮、下划线文本链接、发丝线卡片、栏目标签与竖线引文，均按同一套规范实现。</li></ul></section>
 <section data-reveal><h2>四、关键技术要点</h2><ul><li>相对路径：站点内所有图片、脚本、样式与视频均以相对路径引用，解压后双击 index.html 或部署到任意子目录均可正常显示，不依赖任何服务器环境。</li><li>媒体元素：开场视频使用 HTML5 video 元素，自动播放、静音、可跳过；为 prefers-reduced-motion 用户直接跳过动画展示静态封面。</li><li>响应式：使用 CSS Grid 与自定义属性构建栅格，900px 与 720px 两个断点重排双栏为单栏，窄屏下不产生横向滚动。</li><li>可访问性：提供跳转到正文的链接、语义化标题层级、aria-current 与 aria-pressed 状态、清晰的键盘焦点轮廓。</li></ul></section>
-<section data-reveal><h2>五、测试与验证</h2><ul><li>页面渲染：使用无头浏览器逐页截图，核对 8 个页面的排版与图片裁切。</li><li>交互自检：编写同源 iframe 自检页，以程序化点击验证开场动画切换、关键词高亮与导航跳转。</li><li>响应式检查：在 375px 宽度下检查所有页面是否出现横向溢出。</li><li>发布验证：推送到 GitHub Pages 后，逐一访问线上地址确认 8 个页面均可正常打开。</li></ul></section>
+<section data-reveal><h2>五、测试与验证</h2><ul><li>页面渲染：使用无头浏览器逐页截图，核对 9 个页面的排版与图片完整性。</li><li>交互自检：编写同源 iframe 自检页，以程序化点击验证开场动画切换、关键词高亮与导航跳转。</li><li>响应式检查：在 375px 宽度下检查所有页面是否出现横向溢出。</li><li>主视觉完整：断言地区页主视觉的显示框宽高比与原图一致、左右未溢出图框、且无缩放裁切，覆盖 7 个地区页与桌面、窄屏两种视口共 70 条，全部通过。</li><li>发布验证：推送到 GitHub Pages 后，逐一访问线上地址确认 9 个页面均可正常打开。</li></ul></section>
 <section data-reveal><h2>六、发布与提交</h2><ul><li>版本管理：使用 Git 管理站点源码，按「初始化 → 素材 → 样式 → 页面 → 脚本 → 报告」分阶段提交。</li><li>线上发布：将仓库部署到 GitHub Pages，以仓库根目录作为站点根，默认首页为 index.html。</li><li>提交材料：整站打包为 zip（不含 .git 目录），连同实验报告 PDF 一并提交。</li></ul></section>
 <section data-reveal><h2>七、总结与不足</h2><p>本次实验完整走通了「设计 → 编码 → 版本管理 → 发布 → 验收 → 打包」的全流程，理解了目录结构与相对路径对静态站点的重要性，也认识到可访问性与性能优化同样属于网页质量的组成部分。</p><p>不足之处：站点以展示为主，尚未加入检索与筛选功能；素材为游戏原画，若用于公开部署需自行确认版权与署名要求；移动端下的首页开场动画在低端设备上仍可进一步压缩。</p></section>
   </div>
@@ -66,8 +66,5 @@
 </footer>
 <button class="to-top" id="to-top" type="button" aria-label="返回页面顶部">↑</button>
 <script src="assets/js/main.js" defer></script>
-</body>
-</html>
-
 </body>
 </html>

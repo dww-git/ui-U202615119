@@ -501,32 +501,48 @@ ui-U202615119/
 脚本 $\rightarrow$ 报告」的顺序分阶段提交，使每一次提交对应一个可回溯的成果阶段，
 也便于用 \code{git revert} 精确回退某一步。提交记录见表~\ref{tab:git}。
 
-\begin{table}[htbp]
+\begin{table}[!ht]
   \centering
   \caption{提交记录}
   \label{tab:git}
-  \begin{tabular}{p{1.7cm}p{1.5cm}p{4.8cm}p{5.4cm}}
+  % 记录条数较多，收紧行距并让长列左对齐，避免两端对齐把短行拉出大空隙
+  {\renewcommand{\baselinestretch}{1.1}\footnotesize
+  \renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{5pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.5cm}}
     \toprule
     \textbf{哈希} & \textbf{类型} & \textbf{提交说明} & \textbf{包含内容} \\
     \midrule
-    \code{b197d65} & \code{chore} & 初始化网页作业项目结构与换行符规则 & 目录骨架、\code{.gitignore}、\code{.gitattributes} \\
-    \code{144f082} & \code{feat} & 加入美术图与开场视频素材 & 七张地区 KV、双子主图、开场视频（jpg / webp 双格式） \\
-    \code{e8128a9} & \code{feat} & 建立编辑杂志风设计系统与交互脚本 & \code{assets/css/style.css}、\code{assets/js/main.js} \\
-    \code{707572f} & \code{feat} & 完成主页、七个地区页面与报告网页版 & \code{index.html}、七个地区页、\code{report.html} \\
-    \code{67c1d4c} & \code{docs} & 补充实验报告、页面截图与课程模板文件 & \code{docs/} 下的 tex、pdf、模板与截图 \\
-    \code{426737f} & \code{docs} & 补充项目说明、预览方式与发布提交指引 & \code{README.md} \\
-    \code{26492dd} & \code{docs} & 统一报告表述并更新成品 PDF & 报告正文修订与重新编译 \\
-    \code{157b15e} & \code{chore} & 移除未使用的封面裁切图 & 清理冗余素材 \\
-    \code{a1c6304} & \code{docs} & 优化报告分页，去除大面积留白 & 调整分页与浮动体位置 \\
-    \code{38abcc7} & \code{fix} & 重新对应七个地区的美术素材并同步图注 & 修正素材与地区不匹配的问题 \\
-    \code{afd9eb6} & \code{fix} & 封面照片条按宽度自适应，双子完整入镜 & 照片条高度下限、纵向焦点、目录单行七列 \\
-    \code{fb4b947} & \code{feat} & 为地区页与报告页补充前端动态表现 & 滚动进场、阅读进度条、顶栏状态、微视差、返回顶部 \\
-    \code{da16155} & \code{fix} & 修复线上开场视频无法播放 & MP4 faststart 无损重排、移动端自动播放修复、报告补充该问题条目 \\
-    \code{845bc2d} & \code{fix} & 视频重新编码压缩并修正兜底计时 & 体积 10.8\,MB 降到 2.0\,MB、兜底改以实际起播为起点、补充载入提示 \\
-    \code{bd26df4} & \code{fix} & 地区页主视觉完整显示，不再裁切 & 高度自适应按原图比例显示、图框留装裱边、视差收敛到 6\,px \\
+    \code{c53bf33} & \code{chore} & 初始化网页作业项目结构与换行符规则 & 目录骨架、\code{.gitignore}、\code{.gitattributes} \\
+    \code{487c321} & \code{feat} & 加入七张地区美术图、双子主图与开场视频素材 & 七张地区 KV、双子主图与开场视频（jpg / webp 双格式） \\
+    \code{8b8a3dc} & \code{feat} & 建立编辑杂志风设计系统与全站交互脚本 & \code{assets/css/style.css}、\code{assets/js/main.js} \\
+    \code{3e6e08d} & \code{feat} & 完成主页、七个地区页面与报告网页版 & \code{index.html}、七个地区页与 \code{report.html} \\
+    \code{dfdfe97} & \code{docs} & 补充实验报告、页面截图与课程模板文件 & \code{docs/} 下的 tex、pdf、课程模板与页面截图 \\
+    \code{0489235} & \code{docs} & 补充项目说明、预览方式与发布提交指引 & \code{README.md} \\
+    \code{b2ee45d} & \code{docs} & 统一报告表述并更新成品 PDF & 报告正文修订与重新编译 \\
+    \code{e3cadc0} & \code{chore} & 移除未使用的封面裁切图 & 清理冗余素材 \\
+    \code{42624f4} & \code{docs} & 优化报告分页，去除大面积留白 & 调整分页与浮动体位置 \\
+    \code{a3dc569} & \code{fix} & 重新对应七个地区的美术素材并同步图注 & 修正素材与地区不匹配的问题 \\
+    \code{b782651} & \code{fix} & 封面照片条按宽度自适应，双子完整入镜 & 照片条高度下限、纵向焦点、目录单行七列 \\
+    \code{47e461f} & \code{feat} & 为地区页与报告页补充前端动态表现 & 滚动进场、阅读进度条、顶栏状态、微视差、返回顶部 \\
+    \code{c08eb36} & \code{fix} & 订正过时表述、模板跨平台字体回退、加入 .nojekyll & 报告与 README 表述订正、字体回退分支、跳过 Jekyll 构建 \\
+    \code{31139d8} & \code{fix} & 开场视频 faststart 无损重排并修复移动端自动播放 & MP4 元数据前置、移动端静音自动播放、报告补充该问题条目 \\
+    \code{248110e} & \code{docs} & 补充线上视频排障条目与最新提交记录 & 排障过程记入报告并重编译 PDF \\
+    \code{858749d} & \code{fix} & 视频重新编码压缩至 2\,MB，兜底计时改以实际起播为起点 & 体积 10.8\,MB 降到 2.0\,MB、兜底逻辑修正、补充载入提示 \\
+    \code{4f872c3} & \code{docs} & 补充视频压缩与兜底计时条目及最新提交记录 & 报告同步该轮改动 \\
+    \code{a5970f7} & \code{fix} & 地区页主视觉按原图比例完整显示，不再裁切 & 高度自适应按原图比例显示、图框留装裱边、视差收敛到 6\,px \\
+    \code{8131154} & \code{docs} & 补充主视觉裁切问题条目与最新提交记录 & 记入裁切与视差在几何上互相矛盾的分析 \\
+    \code{d719956} & \code{docs} & 报告与说明中的 Pages 地址替换为真实网址 & 去掉占位符，写入实际仓库与站点地址 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
+
+表中列出仓库从初始化到本次定稿的全部 20 次提交。由于最后一次提交用于更新本报告的成品 PDF，其哈希不可能出现在表格自身之内，故不列入。
+
+表中列出仓库从初始化到本次定稿的全部 20 次提交。由于最后一次提交用于更新本报告的成品 PDF，其哈希不可能出现在表格自身之内，故不列入。
+
+表中列出仓库从初始化到本次定稿的全部 20 次提交。由于最后一次提交用于更新本报告的成品 PDF，其哈希不可能出现在表格自身之内，故不列入。
+
+表中列出仓库从初始化到本次定稿的全部 20 次提交。由于最后一次提交用于更新本报告的成品 PDF，其哈希不可能出现在表格自身之内，故不列入。
 
 发布方式为 GitHub Pages：新建仓库并推送本目录后，在仓库 Settings $\rightarrow$ Pages 中把 Source 选为
 「Deploy from a branch」、分支选 main、根目录选 /(root)，即可得到形如
