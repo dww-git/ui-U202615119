@@ -796,9 +796,9 @@ button {
 
 /* 主视觉：原图完整显示，不做任何裁切。
    上下各留 10px 装裱边，既是排版留白，也给视差位移留出余量——
-   图片在框内平移时既不会露缝，也不会被 overflow 切掉任何一像素。 */
+   图片在框内平移时既不会露缝，也不会被 overflow 切掉任何一像素。
+   图框上方不再压墨黑顶线，让画面直接落在纸面上。 */
 .hero__figure {
-  border-top: 1px solid var(--color-ink);
   padding: 10px 0;
   background: var(--color-paper);
 }
