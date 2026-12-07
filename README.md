@@ -124,13 +124,13 @@ python -m http.server 8823 --bind 127.0.0.1
 
    ```bash
    cd ui-U202615119
-   git remote add origin https://github.com/<用户名>/ui-U202615119.git
+   git remote add origin https://github.com/dww-git/ui-U202615119.git
    git push -u origin main
    ```
 
 3. 仓库 **Settings → Pages**：Source 选 *Deploy from a branch*，Branch 选 `main`，
    Folder 选 `/ (root)`，保存后等待 1～2 分钟。
-4. 访问 `https://<用户名>.github.io/ui-U202615119/` 逐页检查九个页面是否正常打开。
+4. 访问 `https://dww-git.github.io/ui-U202615119/` 逐页检查九个页面是否正常打开。
 
 > 提醒一：本地仓库的提交者邮箱请改成与 GitHub 账号一致的地址，否则贡献记录不会关联到本人。
 > 提醒二：仓库根目录的 `.nojekyll` 是空的占位文件，用于让 Pages 跳过 Jekyll 构建流程，
