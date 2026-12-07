@@ -238,7 +238,9 @@
       var r = fig.getBoundingClientRect();
       if (r.bottom < 0 || r.top > window.innerHeight) return;
       var p = (window.innerHeight / 2 - (r.top + r.height / 2)) / window.innerHeight;
-      var y = Math.max(-10, Math.min(10, p * 20));
+      // 幅度控制在 ±6px：图框上下各留了 10px 装裱边，
+      // 视差位移始终在框内，不会露缝、也不会裁到画面本身。
+      var y = Math.max(-6, Math.min(6, p * 12));
       img.style.setProperty('--parallax-y', y.toFixed(1) + 'px');
     };
     window.addEventListener('scroll', function () {
